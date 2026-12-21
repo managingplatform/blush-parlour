@@ -1,0 +1,3 @@
+# Documentation is kept in GitHub and excluded from deployments.
+*.md
+*.MD
