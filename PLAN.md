@@ -477,4 +477,11 @@ Complete Phase 8 after Vercel account authorization, project discovery, producti
 
 ---
 
+## 11. Approved enhancement steps
+
+- Step 00 — Completed. Baseline audit recorded in `IMPLEMENTATION_LOG.md`.
+- Step 01 — Completed. Configured the location and social links, added the footer location card and brand icons, and verified the build and link behavior. Details and deployment limitations are recorded in `IMPLEMENTATION_LOG.md`.
+- Step 02 — Completed. Added the typed global theme registry, semantic styling, typography, and validated persistence. TypeScript, lint, build, automated theme tests, and desktop and mobile browser checks passed. The visual selector remains a future step.
+- Step 03 — Completed. Added the responsive navbar theme selector with palette and typography previews, keyboard interaction, and immediate switching through the existing theme provider. Browser checks and build verification passed.
+
 End of development plan.
