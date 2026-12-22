@@ -10,7 +10,7 @@ function HeroSection() {
     <section aria-labelledby="hero-title" className="scroll-mt-24 overflow-hidden" id="home">
       <Container className="grid items-center gap-10 py-section-md md:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:py-section-lg">
         <div className="flex flex-col items-start">
-          <Badge className="mb-6" variant="rose">
+          <Badge className="mb-6" variant="accent">
             A fictional studio concept
           </Badge>
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-ink-accent">

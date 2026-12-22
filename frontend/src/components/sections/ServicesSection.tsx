@@ -32,7 +32,7 @@ function ServicesSection({ items = services }: ServicesSectionProps) {
             return (
               <button
                 aria-pressed={selected}
-                className={`min-h-11 rounded-pill px-4 text-sm font-medium transition-colors duration-quick focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-rose-ink ${selected ? 'bg-action text-action-text' : 'bg-surface text-ink ring-1 ring-inset ring-border-soft hover:bg-blush/50'}`}
+                className={`min-h-11 rounded-pill px-4 text-sm font-medium transition-colors duration-quick focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus ${selected ? 'bg-action text-action-text' : 'bg-surface text-ink ring-1 ring-inset ring-border-soft hover:bg-surface-alt'}`}
                 key={category}
                 onClick={() => setActiveCategory(category)}
                 type="button"
@@ -58,7 +58,7 @@ function ServicesSection({ items = services }: ServicesSectionProps) {
           )}
         </div>
 
-        <div className="mt-9 flex flex-col items-start justify-between gap-4 rounded-card bg-blush/55 p-5 sm:flex-row sm:items-center sm:p-6">
+        <div className="mt-9 flex flex-col items-start justify-between gap-4 rounded-card bg-surface-alt p-5 sm:flex-row sm:items-center sm:p-6">
           <div>
             <h3 className="font-display text-heading-md text-ink">Looking for something specific?</h3>
             <p className="mt-2 text-sm leading-copy text-ink-muted">Ask the studio about a service or a suitable package.</p>

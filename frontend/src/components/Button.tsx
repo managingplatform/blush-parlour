@@ -19,11 +19,11 @@ const variantClasses: Record<ButtonVariant, string> = {
   primary:
     'bg-action text-action-text hover:bg-action-hover disabled:hover:bg-action',
   secondary:
-    'bg-blush text-ink hover:bg-rose/20 disabled:hover:bg-blush',
+    'bg-action-secondary text-action-secondary-text hover:bg-action-secondary-hover disabled:hover:bg-action-secondary',
   outline:
-    'border border-rose-ink bg-transparent text-rose-ink hover:bg-blush/50 disabled:hover:bg-transparent',
+    'border border-ink-accent bg-transparent text-ink-accent hover:bg-surface-alt disabled:hover:bg-transparent',
   ghost:
-    'bg-transparent text-ink hover:bg-blush/50 disabled:hover:bg-transparent',
+    'bg-transparent text-ink hover:bg-surface-alt disabled:hover:bg-transparent',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {

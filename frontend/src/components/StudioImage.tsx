@@ -32,7 +32,7 @@ function StudioImage({
   }, [image.src])
 
   return (
-    <div className={`relative w-full overflow-hidden rounded-control bg-blush ${aspectClasses[aspect]}`}>
+    <div className={`relative w-full overflow-hidden rounded-control bg-muted ${aspectClasses[aspect]}`}>
       {failed ? (
         <span
           aria-label={image.alt}

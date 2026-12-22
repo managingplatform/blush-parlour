@@ -14,6 +14,8 @@ export interface BusinessConfiguration {
     whatsappHref: string | null
     address: string | null
     openingHours: readonly string[]
+    mapsUrl: string | null
+    mapLocationLabel: string | null
   }
   socialLinks: {
     instagram: string | null
@@ -33,11 +35,11 @@ export const businessConfig: BusinessConfiguration = {
     ...businessContact,
     address: null,
     openingHours: [],
+    mapsUrl: 'https://maps.app.goo.gl/XtuZ2r85gNpJuq6A8',
+    mapLocationLabel: 'Gajanan Nagar, Chikhli, Maharashtra 443201',
   },
   socialLinks: {
-    instagram: null,
+    instagram: 'https://www.instagram.com/mayuresh_mahimane?fqnt=MWp4a3NrMmtjcHoyZg==',
   },
-  demoNotice: businessContact.phoneNumber || businessContact.whatsappNumber
-    ? 'This is a fictional website demo. Replace these sample contact details and add verified business information before launch.'
-    : 'This is a fictional website demo. No contact number, address, opening hours, or social account is configured.',
+  demoNotice: 'This is a fictional website demo. Verify all contact and location details before using it for a real business.',
 }

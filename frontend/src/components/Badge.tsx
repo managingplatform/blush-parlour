@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from 'react'
 
-type BadgeVariant = 'neutral' | 'rose'
+type BadgeVariant = 'neutral' | 'accent'
 
 interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant
@@ -8,7 +8,7 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 const variantClasses: Record<BadgeVariant, string> = {
   neutral: 'bg-surface text-ink-muted ring-1 ring-inset ring-border-soft',
-  rose: 'bg-blush text-ink',
+  accent: 'bg-action-secondary text-action-secondary-text',
 }
 
 function Badge({ className = '', variant = 'neutral', ...props }: BadgeProps) {

@@ -28,6 +28,7 @@ npm install
 npm run dev         # Start Vite's development server
 npm run typecheck   # Check TypeScript project references
 npm run lint        # Run ESLint
+npm test            # Run theme registry, storage, and contrast tests
 npm run build       # Type-check and create a production build in dist/
 npm run preview     # Preview the production build locally
 ```
@@ -41,7 +42,7 @@ public/
 src/
   assets/              Imported assets
   components/
-    layout/            Brand mark, navigation, and footer
+    layout/            Brand mark, navigation, theme selector, and footer
       sections/          Homepage, services, packages, offers, gallery, and trust sections
   config/
     business.ts        Fictional business content and optional contact details
@@ -59,6 +60,9 @@ src/
   hooks/               Reusable React hooks (add when needed)
   pages/
     HomePage.tsx       Home page composition
+  theme/
+    themes.ts          Typed theme registry and storage helpers
+    ThemeProvider.tsx  Global theme state and document styling
   sections/            Page sections (add when needed)
   services/            Frontend integrations and helpers (add when needed)
   types/               Shared TypeScript types (add when needed)
@@ -70,16 +74,20 @@ src/
 
 ## Design system
 
-`src/index.css` is the single source for design tokens. Semantic CSS variables hold the palette and roles; Tailwind v4 `@theme inline` maps them to utility classes. The palette starts with warm ivory `#FBF7F4`, soft blush `#EACFD0`, muted rose `#AD777B`, deep brown `#352927`, muted gold `#B99A70`, and soft border `#E9DFDA`. Darker rose and muted text tokens are provided for readable small text; gold is intended for decorative accents.
+`src/theme/themes.ts` defines the typed Rose Atelier, Sage Serenity, and Noir Elegance themes. Each supplies semantic tokens for surfaces, text, accents, actions, borders, inputs, focus, overlays, shadows, and typography. `src/index.css` maps those CSS custom properties to Tailwind v4 utilities with `@theme inline`. Brand glyphs retain their official colors.
 
-The system uses a serif display stack and a system sans-serif body stack, so no web-font dependency or external font request is needed. Font sizes use responsive `clamp()` values. Spacing, content widths, radii, subtle shadow, breakpoints, and transition timing are also exposed through Tailwind tokens.
+`ThemeProvider` applies the selected tokens and `data-theme` to the document root. Components can call `useTheme()` inside the provider to read `theme` and call `setTheme('sage-serenity')`, for example. The default is `rose-atelier`. A validated theme ID is stored under `blush.theme` in localStorage. Missing, invalid, or inaccessible storage falls back safely, and switching still works for the current session.
+
+The navbar’s **Theme** control opens a panel with palette and typography previews. Selecting a theme updates the page immediately and keeps the panel open. Escape, clicking outside, or moving keyboard focus away closes the panel. The control stays visible beside the mobile menu toggle.
+
+The heading and body pairs are Playfair Display and DM Sans, Cormorant Garamond and Manrope, and Bodoni Moda and Montserrat. `index.html` requests these families from Google Fonts with `display=swap` and preconnect hints. Browsers load the font faces used by the page, with local serif and sans-serif fallbacks if the service is unavailable. The external stylesheet and font requests require access to Google Fonts. Font sizes use responsive `clamp()` values. Spacing, content widths, radii, breakpoints, and transition timing remain in Tailwind tokens.
 
 Foundational primitives in `src/components/` are:
 
 - `Button`: primary, secondary, outline, and ghost variants; three sizes; native disabled and ARIA props; visible keyboard focus.
 - `Container`: consistent content or wide maximum width and responsive side padding.
 - `SectionHeading`: optional eyebrow and description, left or centered alignment, and level 2 or 3 heading.
-- `Badge`: restrained neutral or rose treatment.
+- `Badge`: restrained neutral or theme accent treatment.
 - `StudioImage`: responsive aspect ratios and object fit, meaningful alt text from image data, lazy loading by default, and a readable fallback when an image fails.
 
 Use visible text for button names. For icon-only buttons, pass an `aria-label` through the standard button props.
@@ -104,6 +112,8 @@ The gallery categories and image entries live in `src/config/gallery.ts`. Visito
 
 Offers are optional. If `src/config/offers.ts` exports an empty array, the offers section and its navigation link are omitted. Offer text, applicability, validity, and terms should be reviewed before being used for a real business.
 
+The square footer location card reads `contact.mapsUrl` and `contact.mapLocationLabel` from `src/config/business.ts`. Keep the label in sync with the map destination when changing the link. The map artwork is decorative, and selecting the card opens the configured location in Google Maps. The Instagram link reads `socialLinks.instagram` from the same file. Set the URL to `null` to hide it. The demo Instagram link points to the platform homepage until a verified business profile is available.
+
 ## Contact environment variables
 
 Contact links are read by `src/config/contact.ts` from these Vite variables:
@@ -114,6 +124,8 @@ VITE_BUSINESS_WHATSAPP=91XXXXXXXXXX
 ```
 
 For a future client, copy `.env.example` to `.env.local` and replace the placeholders with that business's telephone number and WhatsApp number. Numbers can include the full international country code; a 10-digit Indian number is normalized with the `+91` country code. Phone links use `tel:` and the direct WhatsApp link uses `https://wa.me/` with digits only. Invalid or missing values do not render links.
+
+The footer opens a direct WhatsApp chat without a message. The appointment form uses the same destination and adds its separately generated enquiry message. Set `VITE_BUSINESS_WHATSAPP` in the Vercel project for each deployment environment that needs the link, then redeploy after changes.
 
 Vite variables with the `VITE_` prefix are included in the client-side application and are public configuration, not secrets. Do not put credentials or other private values in them. `.env.local` is ignored by the supplied `.gitignore`; `.env.example` contains placeholders only.
 
@@ -151,9 +163,9 @@ No JSON-LD is emitted for this fictional demo. A `LocalBusiness` record should w
 
 ## Image delivery and build size
 
-The four local WebP images in `public/images/` were inspected: bridal 1200×1800 (195,286 bytes), hair 1200×800 (178,340 bytes), nails 1200×1800 (118,678 bytes), and skincare 1200×1800 (124,916 bytes), 617,220 bytes total (about 603 KiB). Existing WebP assets were retained because no visible quality issue justified recompression. Their dimensions are centralized in `src/config/images.ts` and passed to images to reserve intrinsic layout space. Existing wrappers preserve the intended portrait/landscape crops. Images load lazily by default; the single hero image is eager with high fetch priority and responsive `sizes`. No responsive image variants are available, so the browser currently receives one source per image. Fonts use system stacks and do not add external render-blocking font requests.
+The four local WebP images in `public/images/` were inspected: bridal 1200×1800 (195,286 bytes), hair 1200×800 (178,340 bytes), nails 1200×1800 (118,678 bytes), and skincare 1200×1800 (124,916 bytes), 617,220 bytes total (about 603 KiB). Existing WebP assets were retained because no visible quality issue justified recompression. Their dimensions are centralized in `src/config/images.ts` and passed to images to reserve intrinsic layout space. Existing wrappers preserve the intended portrait/landscape crops. Images load lazily by default; the single hero image is eager with high fetch priority and responsive `sizes`. No responsive image variants are available, so the browser currently receives one source per image. Google Fonts adds an external stylesheet and font requests as described above.
 
-The verified default production build emits one JavaScript entry at 259.54 kB (79.70 kB gzip), one CSS file at 27.83 kB (6.15 kB gzip), and `index.html` at 1.60 kB (0.58 kB gzip). No dependency or code-splitting change was needed. These are build artifact sizes, not Lighthouse or runtime performance scores.
+The Step 02 production build emits one JavaScript entry at 268.85 kB (82.98 kB gzip), one CSS file at 33.10 kB (6.80 kB gzip), and `index.html` at 2.06 kB (0.75 kB gzip). No package dependency or code-splitting change was needed. These are build artifact sizes, not Lighthouse or runtime performance scores.
 
 ## Phase 7 verification
 

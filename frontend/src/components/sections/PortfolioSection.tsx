@@ -62,7 +62,7 @@ function PortfolioSection() {
                 <li key={item.id}>
                   <button
                     aria-label={`View ${item.title}`}
-                    className="group block w-full rounded-control text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-ink focus-visible:ring-offset-4"
+                    className="group block w-full rounded-control text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-4 focus-visible:ring-offset-surface"
                     onClick={() => setActiveIndex(index)}
                     type="button"
                   >
@@ -84,7 +84,7 @@ function PortfolioSection() {
 
       <dialog
         aria-labelledby="gallery-dialog-title"
-        className="m-auto max-h-[92vh] w-[min(92vw,52rem)] rounded-card border border-border-soft bg-canvas p-0 text-ink shadow-soft backdrop:bg-ink/70"
+        className="m-auto max-h-[92vh] w-[min(92vw,52rem)] rounded-card border border-border-soft bg-canvas p-0 text-ink shadow-soft backdrop:bg-overlay/70"
         onCancel={(event) => {
           event.preventDefault()
           closeDialog()

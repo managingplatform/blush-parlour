@@ -39,14 +39,14 @@ function OffersSection({ items = offers }: OffersSectionProps) {
               .map((serviceId) => services.find((service) => service.id === serviceId)?.name)
               .filter((name): name is string => Boolean(name))
             return (
-              <article className="rounded-card bg-blush/45 p-5 sm:p-7" key={offer.id}>
+              <article className="rounded-card bg-surface-alt p-5 sm:p-7" key={offer.id}>
                 <Badge variant="neutral">Illustrative demo offer</Badge>
                 <h3 className="mt-4 text-heading-md text-ink">{offer.title}</h3>
                 <p className="mt-3 leading-copy text-ink-muted">{offer.description}</p>
                 {validityDate ? <p className="mt-4 text-sm font-medium text-ink">Demo validity: {validityDate}</p> : null}
                 <p className="mt-5 text-xs font-semibold uppercase tracking-[0.12em] text-ink-accent">Applies to</p>
                 <p className="mt-1 text-sm text-ink-muted">{applicableServiceNames.join(', ') || 'No services specified'}</p>
-                <ul className="mt-4 space-y-2 border-t border-rose/20 pt-4 text-sm leading-copy text-ink-muted">
+                <ul className="mt-4 space-y-2 border-t border-border-soft pt-4 text-sm leading-copy text-ink-muted">
                   {offer.terms.map((term) => <li key={term}>{term}</li>)}
                 </ul>
               </article>

@@ -12,6 +12,7 @@ import {
   type AppointmentFormValues,
 } from '../../services/appointment'
 import Button, { ButtonLink } from '../Button'
+import { WhatsAppIcon } from '../BrandIcons'
 import Container from '../Container'
 import SectionHeading from '../SectionHeading'
 
@@ -24,7 +25,7 @@ const initialValues: AppointmentFormValues = {
   requirements: '',
 }
 
-const inputClasses = 'min-h-12 w-full rounded-control border border-border-soft bg-canvas px-3.5 py-3 text-base text-ink placeholder:text-ink-muted/75 focus-visible:border-rose-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-rose-ink'
+const inputClasses = 'min-h-12 w-full rounded-control border border-input-border bg-input px-3.5 py-3 text-base text-ink placeholder:text-ink-muted aria-invalid:border-ink-accent focus-visible:border-focus focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus'
 
 function AppointmentEnquirySection() {
   const [values, setValues] = useState<AppointmentFormValues>(initialValues)
@@ -102,7 +103,7 @@ function AppointmentEnquirySection() {
           <form className="rounded-card border border-border-soft bg-canvas p-5 sm:p-7 lg:p-8" noValidate onSubmit={handleSubmit}>
             <p className="mb-5 text-sm text-ink-muted"><span aria-hidden="true">*</span> Required fields</p>
             {Object.keys(errors).length > 0 ? (
-              <p className="mb-5 rounded-control border border-rose-ink bg-blush/40 p-3 text-sm text-ink" role="alert">
+              <p className="mb-5 rounded-control border border-ink-accent bg-surface-alt p-3 text-sm text-ink" role="alert">
                 Please review the highlighted fields and correct the information.
               </p>
             ) : null}
@@ -152,10 +153,10 @@ function AppointmentEnquirySection() {
             </div>
             {whatsappUrl ? (
               <ButtonLink className="mt-3 w-full sm:w-auto" href={whatsappUrl} rel="noopener noreferrer" size="lg" target="_blank" variant="outline">
-                Open WhatsApp message
+                <WhatsAppIcon /> Open WhatsApp message
               </ButtonLink>
             ) : null}
-            <Button className="mt-5 w-full sm:w-auto" size="lg" type="submit">Continue to WhatsApp</Button>
+            <Button className="mt-5 w-full sm:w-auto" size="lg" type="submit"><WhatsAppIcon /> Continue to WhatsApp</Button>
             <p className="mt-3 text-xs leading-copy text-ink-muted">Your details are used to prepare this enquiry in WhatsApp. This site does not save or send the form automatically.</p>
           </form>
         </div>

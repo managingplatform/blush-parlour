@@ -43,7 +43,7 @@ function ServiceCard({ service }: { service: SalonService }) {
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-accent">{service.category}</p>
-          {service.featured ? <Badge variant="rose">Featured</Badge> : null}
+          {service.featured ? <Badge variant="accent">Featured</Badge> : null}
         </div>
         <h3 className="mt-3 text-heading-md text-ink" id={headingId}>{service.name}</h3>
         <p className="mt-3 text-sm leading-copy text-ink-muted">{service.description}</p>

@@ -24,7 +24,7 @@ function BridalPackagesSection({ items = bridalPackages }: BridalPackagesSection
           {items.map((bridalPackage) => (
             <article
               aria-labelledby={`package-${bridalPackage.id}`}
-              className={`flex h-full flex-col overflow-hidden rounded-card bg-canvas ${bridalPackage.featured ? 'ring-2 ring-rose/70' : 'ring-1 ring-inset ring-border-soft/70'}`}
+              className={`flex h-full flex-col overflow-hidden rounded-card bg-canvas ${bridalPackage.featured ? 'ring-2 ring-accent-secondary/70' : 'ring-1 ring-inset ring-border-soft/70'}`}
               key={bridalPackage.id}
             >
               {bridalPackage.image ? (
@@ -36,7 +36,7 @@ function BridalPackagesSection({ items = bridalPackages }: BridalPackagesSection
                 />
               ) : null}
               <div className="flex flex-1 flex-col p-5 sm:p-6">
-                {bridalPackage.featured ? <Badge className="self-start" variant="rose">Featured package</Badge> : null}
+                {bridalPackage.featured ? <Badge className="self-start" variant="accent">Featured package</Badge> : null}
                 <h3 className={`${bridalPackage.featured ? 'mt-4' : ''} text-heading-md text-ink`} id={`package-${bridalPackage.id}`}>
                   {bridalPackage.name}
                 </h3>
@@ -48,7 +48,7 @@ function BridalPackagesSection({ items = bridalPackages }: BridalPackagesSection
                   <ul className="mt-3 space-y-2 text-sm text-ink-muted">
                     {bridalPackage.includedServices.map((service) => (
                       <li className="flex gap-2" key={service}>
-                        <span aria-hidden="true" className="text-rose-ink">•</span>
+                        <span aria-hidden="true" className="text-ink-accent">•</span>
                         <span>{service}</span>
                       </li>
                     ))}
