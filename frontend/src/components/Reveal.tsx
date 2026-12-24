@@ -1,7 +1,7 @@
-import { useRef, useState, type CSSProperties, type FocusEvent, type HTMLAttributes } from 'react'
-import { motion, useInView, useReducedMotion } from 'motion/react'
+import { useRef, useState, type CSSProperties, type FocusEvent } from 'react'
+import { motion, useInView, useReducedMotion, type HTMLMotionProps } from 'motion/react'
 
-interface RevealProps extends HTMLAttributes<HTMLDivElement> {
+interface RevealProps extends HTMLMotionProps<'div'> {
   delay?: number
   cardMotion?: boolean
 }
