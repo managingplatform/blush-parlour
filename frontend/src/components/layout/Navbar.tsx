@@ -124,7 +124,9 @@ function Navbar() {
           </Button>
 
           <ul
-            className={`${menuOpen ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col gap-1 border-b border-border-soft bg-surface/95 px-4 py-4 shadow-soft backdrop-blur-xl sm:px-6 lg:hidden`}
+            aria-hidden={!menuOpen}
+            className={`absolute inset-x-0 top-full flex max-h-0 flex-col gap-1 overflow-y-auto border-b border-border-soft bg-surface/95 px-4 shadow-soft backdrop-blur-xl transition-[max-height,opacity,transform,padding] duration-standard ease-brand sm:px-6 lg:hidden ${menuOpen ? 'max-h-[calc(100dvh-5rem)] translate-y-0 py-4 opacity-100' : 'pointer-events-none -translate-y-1 py-0 opacity-0'}`}
+            inert={!menuOpen}
             id="primary-navigation"
           >
             <NavigationItems onNavigate={closeMenu} />

@@ -21,6 +21,11 @@ interface ThemeTokens {
   '--focus-ring': string
   '--overlay': string
   '--shadow-card': string
+  '--gradient-page': string
+  '--gradient-section': string
+  '--gradient-action': string
+  '--gradient-frame': string
+  '--gradient-swatch': string
   '--type-display': string
   '--type-body': string
   '--weight-display': string
@@ -64,6 +69,11 @@ export const themes = {
       '--focus-ring': '#80585c',
       '--overlay': '#352927',
       '--shadow-card': '0 2px 12px rgb(53 41 39 / 6%)',
+      '--gradient-page': 'linear-gradient(145deg, #fffaf7 0%, #fbf4f0 48%, #f5e9e5 100%)',
+      '--gradient-section': 'linear-gradient(135deg, #fffdfa 0%, #fbf1ed 56%, #f3e4de 100%)',
+      '--gradient-action': 'linear-gradient(110deg, #352927 0%, #624349 55%, #80585c 100%)',
+      '--gradient-frame': 'linear-gradient(135deg, #e1c99f 0%, #fdf8ee 34%, #c28e87 68%, #e8d1b3 100%)',
+      '--gradient-swatch': 'linear-gradient(120deg, #fffaf7 0%, #efd8d4 52%, #a66f73 100%)',
       '--type-display': '"Playfair Display", Georgia, "Times New Roman", serif',
       '--type-body': '"DM Sans", "Segoe UI", Arial, sans-serif',
       '--weight-display': '500',
@@ -99,6 +109,11 @@ export const themes = {
       '--focus-ring': '#465d3e',
       '--overlay': '#1e2a20',
       '--shadow-card': '0 2px 12px rgb(40 53 41 / 8%)',
+      '--gradient-page': 'linear-gradient(145deg, #fbfaf2 0%, #f3f4e8 50%, #e8edde 100%)',
+      '--gradient-section': 'linear-gradient(135deg, #fffdf5 0%, #f3f2e4 54%, #e7eddc 100%)',
+      '--gradient-action': 'linear-gradient(110deg, #344b35 0%, #3d593d 54%, #465d3e 100%)',
+      '--gradient-frame': 'linear-gradient(135deg, #d6bd89 0%, #f6f1dc 34%, #879676 70%, #d4c08f 100%)',
+      '--gradient-swatch': 'linear-gradient(120deg, #fbfaf2 0%, #dce5d2 52%, #718364 100%)',
       '--type-display': '"Cormorant Garamond", Georgia, "Times New Roman", serif',
       '--type-body': '"Manrope", "Segoe UI", Arial, sans-serif',
       '--weight-display': '600',
@@ -134,6 +149,11 @@ export const themes = {
       '--focus-ring': '#f0d8a9',
       '--overlay': '#141311',
       '--shadow-card': '0 2px 12px rgb(0 0 0 / 25%)',
+      '--gradient-page': 'linear-gradient(145deg, #211f1d 0%, #28231f 54%, #332a21 100%)',
+      '--gradient-section': 'linear-gradient(135deg, #302b26 0%, #39322a 54%, #44382b 100%)',
+      '--gradient-action': 'linear-gradient(110deg, #bf9f67 0%, #e4c58c 54%, #c8a86f 100%)',
+      '--gradient-frame': 'linear-gradient(135deg, #e7d09f 0%, #90734d 35%, #3b332a 70%, #c9ab72 100%)',
+      '--gradient-swatch': 'linear-gradient(120deg, #262320 0%, #725c3d 52%, #e1c181 100%)',
       '--type-display': '"Bodoni Moda", Georgia, "Times New Roman", serif',
       '--type-body': '"Montserrat", "Segoe UI", Arial, sans-serif',
       '--weight-display': '500',

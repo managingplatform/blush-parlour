@@ -82,5 +82,8 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), tailwindcss(), productionSeoPlugin(siteOrigin)],
+    resolve: {
+      dedupe: ['react', 'react-dom'],
+    },
   }
 })

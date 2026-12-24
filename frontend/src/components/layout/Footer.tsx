@@ -1,6 +1,7 @@
 import { businessConfig } from '../../config/business'
 import Container from '../Container'
 import LocationCard from '../LocationCard'
+import Reveal from '../Reveal'
 import SocialLinks from '../SocialLinks'
 import BrandMark from './BrandMark'
 
@@ -43,6 +44,7 @@ function Footer() {
           </ul>
         </nav>
 
+        <Reveal>
         <div>
           <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-inverse-text/85">
             Enquiry details
@@ -60,10 +62,17 @@ function Footer() {
               </ul>
             ) : null}
             <SocialLinks instagramUrl={instagramUrl} whatsappUrl={businessConfig.contact.whatsappHref} />
-            {mapsUrl ? <LocationCard href={mapsUrl} locationLabel={businessConfig.contact.mapLocationLabel} /> : null}
+            {mapsUrl ? (
+              <div>
+                <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-inverse-text/85">Find Us</p>
+                <h3 className="mb-3 font-display text-heading-md text-inverse-text">{businessConfig.sectionHeadings.contact}</h3>
+                <LocationCard href={mapsUrl} locationLabel={businessConfig.contact.mapLocationLabel} />
+              </div>
+            ) : null}
             <p className="max-w-sm text-inverse-text/85">{businessConfig.demoNotice}</p>
           </div>
         </div>
+        </Reveal>
 
         <div className="border-t border-inverse-text/20 pt-5 text-xs text-inverse-text/85 md:col-span-3 md:flex md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} {businessConfig.name}. Fictional demo.</p>

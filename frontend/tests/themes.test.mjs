@@ -34,6 +34,9 @@ test('the registry defines the three themes with matching token roles', () => {
   for (const [id, definition] of Object.entries(themes)) {
     assert.equal(isThemeId(id), true)
     assert.deepEqual(Object.keys(definition.tokens).sort(), roles)
+    for (const gradient of ['--gradient-page', '--gradient-section', '--gradient-action', '--gradient-frame', '--gradient-swatch']) {
+      assert.match(definition.tokens[gradient], /^linear-gradient\(/, `${id} ${gradient} should be a CSS gradient`)
+    }
   }
   assert.equal(isThemeId('unknown'), false)
   assert.equal(isThemeId(null), false)

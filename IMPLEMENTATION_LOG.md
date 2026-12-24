@@ -157,3 +157,86 @@ Implementation and verification date 2026-12-22.
 
 - On short screens the panel scrolls vertically. Browser screenshots were reviewed during testing and were not committed as project assets.
 - No deployment was performed. External font availability continues to depend on Google Fonts, with the existing local fallbacks.
+
+## Step 04 — Marathi typography and restrained motion
+
+Implementation and verification date 2026-12-24.
+
+### Implementation
+
+- Centralized the Marathi hero, About, Services, Bridal, Gallery, Client Reviews, appointment, and footer contact headlines in `frontend/src/config/business.ts`. English labels, descriptions, navigation, service names, prices, buttons, and form fields remain English.
+- Applied Yatra One to the short hero headline, Tiro Devanagari Marathi to the general section headings, Rozha One to the bridal heading, and Kalam to the closing contact invitation. The Marathi nodes set `lang="mr"`. Only their Devanagari 400 styles are imported locally from Fontsource in `main.tsx`, with `font-display: swap`; existing English theme fonts still use Google Fonts. Modak is not used because its playful display character does not fit the premium direction.
+- Added Motion for React to the frontend dependency manifest and lockfile. The shared `Reveal` component uses Motion's `useInView` once the element is 12% visible, with opacity and a 16px rise. Delays are capped at 240ms. Reduced-motion users see content immediately, and keyboard focus reveals an element immediately.
+- Added a gentle 800ms hero image scale and short staged entrances for the hero copy and calls to action. Section headings, introduction content, service and bridal cards, gallery items, the enquiry form, reviews, and footer contact content receive restrained reveals. Cards use a small hover lift and press scale. Buttons, mobile navigation, and the theme panel keep short transitions.
+- Kept three featured service examples and restored filtering for their Hair, Skin, and Makeup categories. Existing package pricing, gallery filters and keyboard lightbox, enquiry validation, WhatsApp handoff, social links, location links, theme controls, and environment configuration remain in place.
+- Added React deduplication in Vite resolution so Motion's optional React peer resolves against the application's React instance in this workspace and during builds.
+
+### Files
+
+- Created `frontend/src/components/Reveal.tsx`.
+- Modified `frontend/package.json`, `frontend/package-lock.json`, `frontend/vite.config.ts`, `frontend/src/main.tsx`, `frontend/src/config/business.ts`, `frontend/index.html`, `frontend/src/index.css`, `frontend/src/components/SectionHeading.tsx`, `frontend/src/components/Button.tsx`, `frontend/src/components/layout/Footer.tsx`, `frontend/src/components/layout/Navbar.tsx`, `frontend/src/components/layout/ThemeSelector.tsx`, the hero, introduction, services, bridal, portfolio, testimonials, and appointment sections, and `frontend/README.md`.
+- The user-created root `package.json` and `package-lock.json` were left untouched. An initial offline install could not fetch uncached packages, and a normal frontend install was interrupted after waiting on registry access. The frontend manifest and lock include the required Fontsource and Motion dependencies; the local build resolves the packages already present in the workspace root.
+
+### Verification
+
+- `npm.cmd run typecheck`, `npm.cmd run lint`, and `npm.cmd test -- --run` passed. All three existing automated tests passed. The first production build failed with 127 missing React exports while Vite resolved Motion from the root dependency tree; adding React deduplication fixed that resolution. The final production build passed with 512 modules transformed and emitted a 375.27 kB JavaScript entry (122.02 kB gzip), 37.27 kB CSS (7.72 kB gzip), and nine local font files. The build also emitted the default disallowing `robots.txt`.
+- The local browser rendered the page and the Yatra One hero heading. The accessible content tree confirmed all Marathi section headings, the three featured services, and the preserved page sections. The Hair filter was exercised and correctly reduced the list to the Signature blowout card.
+- The browser's system preference is `prefers-reduced-motion: reduce`; this verified the accessible reduced-motion path. The browser tool did not expose a preference override for testing motion-on scroll reveals, so those transitions were source-reviewed. The screenshot was captured at the browser's current wide viewport; a new set of mobile viewport screenshots was not captured for this iteration.
+- No WhatsApp message was sent. No deployment was performed. The interrupted install means the final build used packages resolved from the parent workspace; the Vercel clean-install path is represented in the frontend manifest and lockfile but was not executed locally.
+
+## Step 07 — Luxury gradient and hero treatment
+
+Implementation date 2026-12-24.
+
+### Implementation
+
+- Added typed page, section, action, frame, and theme-swatch gradients to Rose Atelier, Sage Serenity, and Noir Elegance. Applied the page wash globally and section washes selectively; solid semantic surfaces remain in forms and controls.
+- Replaced the theme selector's solid dots with full gradient swatches. Primary buttons now have a gentle gradient hover shift while retaining the existing press, focus, and reduced-motion behavior.
+- Tightened the global section spacing and hero padding, adjusted the hero's desktop copy/image balance, and added a softly asymmetric arch frame with a theme gradient edge.
+- Kept the existing hero image source for now. The newly added `frontend/public/images/landscape studio.jpg` is visibly watermarked with iStock attribution; the user chose to provide the licensed, unwatermarked original, so the preview was not embedded or altered.
+
+### Verification
+
+- `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd test`, and `npm.cmd run build` all passed; all 3 theme tests passed.
+- Browser review confirmed the gradient selector updates all three themes, Petit Formal Script is applied, and the page has no horizontal document overflow at a 320px CSS viewport. Reviewed the hero and theme panel at mobile and tablet-sized viewports; reduced-motion preference was active in the browser.
+- `git diff --check` passed. Git reported only existing LF-to-CRLF normalization warnings for other modified files.
+- Final hero image selection and crop verification remain pending the licensed, unwatermarked original.
+
+## Step 05 — English-only display copy
+
+Implementation and verification date 2026-12-24.
+
+### Implementation
+
+- Replaced every Marathi display heading with concise English copy, including the hero, About, Services, Bridal, Gallery, Reviews, enquiry, featured bridal accent, and footer contact heading.
+- Moved the content to the typed `sectionHeadings` configuration and applied the active theme's English display font to headings. Rose Atelier, Sage Serenity, and Noir Elegance keep their existing matching serif/sans typography pairs.
+- Removed the four now-unused Devanagari Fontsource dependencies and imports from the frontend workspace. Existing root-level user package files were not changed.
+- Preserved page sections, navigation, filters, gallery, theme switching, enquiry behavior, and motion behavior.
+
+### Files
+
+- Modified `frontend/src/config/business.ts`, `frontend/src/components/SectionHeading.tsx`, the hero, introduction, services, bridal, portfolio, testimonials, appointment, and footer components, `frontend/src/main.tsx`, `frontend/src/index.css`, `frontend/package.json`, `frontend/package-lock.json`, and `frontend/README.md`.
+
+### Verification
+
+- `npm.cmd run typecheck`, `npm.cmd run lint`, and `npm.cmd test` passed; all three existing tests passed.
+- `npm.cmd run build` passed, transforming 508 modules and emitting 374.70 kB JavaScript (121.71 kB gzip) and 36.04 kB CSS (7.48 kB gzip).
+- A source and build-output scan found no Marathi/Devanagari text, old Marathi configuration names, or Fontsource Devanagari imports in the frontend.
+- The supplied MIRELLE reference video is present in the user's Downloads folder but has not yet been reviewed. Media Player was minimized and browser local-file playback was blocked. The user indicated they would unminimize Media Player; design observations remain pending that review.
+
+## Step 06 — Reference-inspired hero typography and motion
+
+Implementation date 2026-12-24.
+
+### Implementation
+
+- Reviewed the MIRELLE video after the user moved it into the project `inspiration/` folder. Its salon page uses restrained editorial transitions while moving through the hero, testimonials, and FAQ; the existing shared reveal and card-motion system already follows that subtle direction.
+- Added Petit Formal Script to the existing Google Fonts stylesheet and applied it to the hero tagline with a large responsive size and calligraphic fallback.
+- Refined the hero headline entrance timing and added a soft fade to the existing image scale-in. Motion remains disabled for users who prefer reduced motion.
+- Documented the hero font and motion behavior in the frontend README.
+
+### Verification
+
+- `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd test`, `npm.cmd run build`, and `git diff --check` passed. The three existing automated theme tests passed; the build transformed 508 modules.
+- The refreshed local browser preview showed the script headline at 320px and 450px emulated widths. At 320px it wraps cleanly to three lines without horizontal overflow. The browser's reduced-motion preference was active, and the page rendered with the non-animated accessible path.
+- No dependency or font package was added. The font is served by the existing Google Fonts integration.

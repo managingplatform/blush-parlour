@@ -483,5 +483,9 @@ Complete Phase 8 after Vercel account authorization, project discovery, producti
 - Step 01 — Completed. Configured the location and social links, added the footer location card and brand icons, and verified the build and link behavior. Details and deployment limitations are recorded in `IMPLEMENTATION_LOG.md`.
 - Step 02 — Completed. Added the typed global theme registry, semantic styling, typography, and validated persistence. TypeScript, lint, build, automated theme tests, and desktop and mobile browser checks passed. The visual selector remains a future step.
 - Step 03 — Completed. Added the responsive navbar theme selector with palette and typography previews, keyboard interaction, and immediate switching through the existing theme provider. Browser checks and build verification passed.
+- Step 04 — Completed. Added localized Marathi display typography and reduced-motion-aware reveals; details and verification are recorded in `IMPLEMENTATION_LOG.md`.
+- Step 05 — Completed. Returned display copy to English and removed unused Devanagari fonts while preserving theme typography and motion; details and verification are recorded in `IMPLEMENTATION_LOG.md`.
+- Step 06 — Completed. Applied Petit Formal Script to the responsive hero headline and refined the hero image/text entrance motion after reviewing the MIRELLE reference. Existing section reveals, restrained hover motion, and reduced-motion behavior are preserved; frontend checks passed.
+- Step 07 — In progress. Added gradient theme tokens/previews, selective gradient surfaces, gradient CTA feedback, tighter spacing, and an arch-shaped hero frame; frontend checks and mobile/tablet browser review passed. Final hero photo integration and crop QA await the licensed, unwatermarked salon image.
 
 End of development plan.

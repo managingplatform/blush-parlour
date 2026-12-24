@@ -14,6 +14,7 @@ import {
 import Button, { ButtonLink } from '../Button'
 import { WhatsAppIcon } from '../BrandIcons'
 import Container from '../Container'
+import Reveal from '../Reveal'
 import SectionHeading from '../SectionHeading'
 
 const initialValues: AppointmentFormValues = {
@@ -88,18 +89,19 @@ function AppointmentEnquirySection() {
   }
 
   return (
-    <section aria-labelledby="appointment-heading" className="scroll-mt-24 bg-surface py-section-sm sm:py-section-md lg:py-section-lg" id="appointment-enquiry">
+    <section aria-labelledby="appointment-heading" className="theme-gradient-section scroll-mt-24 bg-surface py-section-sm sm:py-section-md lg:py-section-lg" id="appointment-enquiry">
       <Container>
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <SectionHeading
               description="Share your preferred service and time. The studio will review your request and confirm availability directly."
-              eyebrow="Appointment enquiry"
+              eyebrow="Book an Appointment"
               headingId="appointment-heading"
-              title="Let’s plan your visit"
+              title={businessConfig.sectionHeadings.appointment}
             />
           </div>
 
+          <Reveal delay={100}>
           <form className="rounded-card border border-border-soft bg-canvas p-5 sm:p-7 lg:p-8" noValidate onSubmit={handleSubmit}>
             <p className="mb-5 text-sm text-ink-muted"><span aria-hidden="true">*</span> Required fields</p>
             {Object.keys(errors).length > 0 ? (
@@ -159,6 +161,7 @@ function AppointmentEnquirySection() {
             <Button className="mt-5 w-full sm:w-auto" size="lg" type="submit"><WhatsAppIcon /> Continue to WhatsApp</Button>
             <p className="mt-3 text-xs leading-copy text-ink-muted">Your details are used to prepare this enquiry in WhatsApp. This site does not save or send the form automatically.</p>
           </form>
+          </Reveal>
         </div>
       </Container>
     </section>

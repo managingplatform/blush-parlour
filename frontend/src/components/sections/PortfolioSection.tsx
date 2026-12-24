@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { businessConfig } from '../../config/business'
 import { galleryCategories, galleryItems, type GalleryCategory } from '../../config/gallery'
 import Badge from '../Badge'
 import Button from '../Button'
 import Container from '../Container'
+import Reveal from '../Reveal'
 import SectionHeading from '../SectionHeading'
 import StudioImage from '../StudioImage'
 
@@ -10,6 +12,7 @@ function PortfolioSection() {
   const [category, setCategory] = useState<GalleryCategory>('All')
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const galleryRailRef = useRef<HTMLUListElement>(null)
   const visibleItems = galleryItems.filter((item) => category === 'All' || item.category === category)
   const activeItem = activeIndex === null ? null : visibleItems[activeIndex]
 
@@ -19,6 +22,10 @@ function PortfolioSection() {
     if (activeItem && !dialog.open) dialog.showModal()
     if (!activeItem && dialog.open) dialog.close()
   }, [activeItem])
+
+  useEffect(() => {
+    galleryRailRef.current?.scrollTo({ left: 0, behavior: 'auto' })
+  }, [category])
 
   function closeDialog() {
     dialogRef.current?.close()
@@ -32,17 +39,35 @@ function PortfolioSection() {
     })
   }
 
+  function scrollGallery(direction: -1 | 1) {
+    const rail = galleryRailRef.current
+    if (!rail) return
+    rail.scrollBy({
+      left: direction * rail.clientWidth * 0.82,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    })
+  }
+
   return (
     <section aria-labelledby="gallery-heading" className="scroll-mt-24 bg-surface py-section" id="gallery">
       <Container width="wide">
         <div className="flex flex-col gap-8">
-          <SectionHeading
-            align="center"
-            description="A small collection of editorial beauty references for the fictional BLUSH demonstration."
-            eyebrow="Portfolio inspiration"
-            headingId="gallery-heading"
-            title="Explore the gallery"
-          />
+          <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeading
+              align="center"
+              className="sm:items-start sm:text-left"
+              description="A small collection of editorial beauty references for the fictional BLUSH demonstration."
+              eyebrow="Gallery"
+              headingId="gallery-heading"
+              title={businessConfig.sectionHeadings.gallery}
+            />
+            {visibleItems.length > 1 ? (
+              <div aria-label="Gallery scrolling controls" className="flex shrink-0 gap-2" role="group">
+                <Button aria-label="Scroll gallery left" onClick={() => scrollGallery(-1)} size="sm" variant="outline">←</Button>
+                <Button aria-label="Scroll gallery right" onClick={() => scrollGallery(1)} size="sm" variant="outline">→</Button>
+              </div>
+            ) : null}
+          </div>
           <div className="flex flex-wrap justify-center gap-2" aria-label="Filter gallery by category" role="group">
             {galleryCategories.map((item) => (
               <Button
@@ -57,19 +82,26 @@ function PortfolioSection() {
             ))}
           </div>
           {visibleItems.length > 0 ? (
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+            <ul
+              aria-label="Scrollable gallery examples"
+              className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 scroll-px-4 sm:-mx-6 sm:gap-5 sm:px-6 sm:scroll-px-6 lg:mx-0 lg:px-0 lg:scroll-px-0"
+              ref={galleryRailRef}
+              tabIndex={0}
+            >
               {visibleItems.map((item, index) => (
-                <li key={item.id}>
-                  <button
-                    aria-label={`View ${item.title}`}
-                    className="group block w-full rounded-control text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-4 focus-visible:ring-offset-surface"
-                    onClick={() => setActiveIndex(index)}
-                    type="button"
-                  >
-                    <StudioImage image={item.image} aspect="portrait" className="transition-transform duration-quick group-hover:scale-[1.03]" />
-                    <span className="mt-3 block text-sm font-semibold text-ink">{item.title}</span>
-                    <span className="mt-1 block text-xs text-ink-muted">{item.category}</span>
-                  </button>
+                <li className="w-[82%] shrink-0 snap-start sm:w-[48%] lg:w-[calc((100%-2.5rem)/3)]" key={item.id}>
+                  <Reveal cardMotion delay={index * 70}>
+                    <button
+                      aria-label={`View ${item.title}`}
+                      className="group block w-full rounded-control text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-4 focus-visible:ring-offset-surface"
+                      onClick={() => setActiveIndex(index)}
+                      type="button"
+                    >
+                      <StudioImage image={item.image} aspect="portrait" className="gallery-image-hover" />
+                      <span className="mt-3 block text-sm font-semibold text-ink">{item.title}</span>
+                      <span className="mt-1 block text-xs text-ink-muted">{item.category}</span>
+                    </button>
+                  </Reveal>
                 </li>
               ))}
             </ul>

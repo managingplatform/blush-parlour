@@ -1,12 +1,13 @@
 # BLUSH Frontend
 
-Frontend workspace for the BLUSH reusable beauty business website solution. The fictional demonstration includes responsive navigation, a hero, an introduction, service categories and pricing, bridal packages, optional offers, a filtered editorial gallery, clearly fictional sample feedback, trust guidance, and contact information.
+Frontend workspace for the BLUSH reusable beauty business website solution. The fictional demonstration includes responsive navigation, English display headings with theme-matched typography, an introduction, three featured service examples with working category filters, bridal packages, optional offers, a filterable horizontal editorial gallery, clearly fictional sample feedback, trust guidance, and contact information.
 
 ## Technology stack
 
 - React with TypeScript
 - Vite for local development and production builds
 - Tailwind CSS v4 through its Vite plugin
+- Motion for React interactions and reveal animation
 - ESLint with the TypeScript ESLint recommended rules
 
 ## Prerequisites
@@ -74,13 +75,19 @@ src/
 
 ## Design system
 
-`src/theme/themes.ts` defines the typed Rose Atelier, Sage Serenity, and Noir Elegance themes. Each supplies semantic tokens for surfaces, text, accents, actions, borders, inputs, focus, overlays, shadows, and typography. `src/index.css` maps those CSS custom properties to Tailwind v4 utilities with `@theme inline`. Brand glyphs retain their official colors.
+`src/theme/themes.ts` defines the typed Rose Atelier, Sage Serenity, and Noir Elegance themes. Each supplies semantic tokens for surfaces, text, accents, actions, borders, inputs, focus, overlays, shadows, typography, and low-saturation page/section/action/frame gradients. `src/index.css` maps semantic colors to Tailwind v4 utilities and applies gradient layers selectively; form controls and text retain solid, high-contrast surfaces. The theme selector previews each palette with a gradient swatch. Brand glyphs retain their official colors.
 
 `ThemeProvider` applies the selected tokens and `data-theme` to the document root. Components can call `useTheme()` inside the provider to read `theme` and call `setTheme('sage-serenity')`, for example. The default is `rose-atelier`. A validated theme ID is stored under `blush.theme` in localStorage. Missing, invalid, or inaccessible storage falls back safely, and switching still works for the current session.
 
 The navbar’s **Theme** control opens a panel with palette and typography previews. Selecting a theme updates the page immediately and keeps the panel open. Escape, clicking outside, or moving keyboard focus away closes the panel. The control stays visible beside the mobile menu toggle.
 
-The heading and body pairs are Playfair Display and DM Sans, Cormorant Garamond and Manrope, and Bodoni Moda and Montserrat. `index.html` requests these families from Google Fonts with `display=swap` and preconnect hints. Browsers load the font faces used by the page, with local serif and sans-serif fallbacks if the service is unavailable. The external stylesheet and font requests require access to Google Fonts. Font sizes use responsive `clamp()` values. Spacing, content widths, radii, breakpoints, and transition timing remain in Tailwind tokens.
+The heading and body pairs are Playfair Display and DM Sans, Cormorant Garamond and Manrope, and Bodoni Moda and Montserrat. Those English theme fonts load from Google Fonts. Display headings use the selected theme's serif font, while supporting text uses its readable sans-serif. This keeps typography matched as visitors switch between Rose Atelier, Sage Serenity, and Noir Elegance. The hero headline uses Petit Formal Script as a large, calligraphic focal point across all themes, with a responsive size and line-height for small-screen wrapping. Google Fonts uses `display=swap`; local cursive fallbacks keep the headline readable if the font request is unavailable.
+
+## Motion and accessibility
+
+The shared `src/components/Reveal.tsx` component uses Motion's `useInView` with a 12% visibility threshold. Reveals run once, use opacity and a 16px rise, and cap card stagger delays at 240ms. If the observer is unavailable or reduced motion is preferred, content stays visible without entrance movement. Focus within a reveal makes it visible immediately. Service, bridal, review, and gallery cards use a restrained hover lift and press scale. The hero uses Petit Formal Script, a gradient-edged arch frame, and a softly fading/settling image with a short stagger for the script headline, support copy, and calls to action. The gallery adds a small image hover scale only on hover-capable devices. Buttons have a restrained gradient shift and pressed state; the mobile navigation and theme panel use short transitions.
+
+The hero-frame treatment is ready, but the currently added salon landscape is a watermarked iStock preview and is not included in the site. Replace the hero asset in `src/config/images.ts` with the licensed, unwatermarked original before publishing the refreshed hero.
 
 Foundational primitives in `src/components/` are:
 
@@ -102,13 +109,15 @@ The demo images are local WebP files, so the page does not need Unsplash at runt
 
 ## Gallery and trust content
 
-The gallery categories and image entries live in `src/config/gallery.ts`. Visitors can filter by category and open images in an accessible modal with keyboard navigation. The current photos are editorial demo references, not BLUSH work or client results. Replace them with the business's approved portfolio images and accurate descriptions before presenting a client gallery.
+The service entries live in `src/config/services.ts`; the homepage shows up to three available entries marked `featured`, with working filters for the categories represented by those cards. The current showcase uses one Hair, one Skin, and one Makeup example. Prices and descriptions are illustrative demo content.
+
+The gallery categories and image entries live in `src/config/gallery.ts`. Visitors can filter by category, swipe or scroll through the horizontal image rail, use its previous/next controls, and open images in an accessible modal with keyboard navigation. The current photos are editorial demo references, not BLUSH work or client results. Replace them with the business's approved portfolio images and accurate descriptions before presenting a client gallery.
 
 `src/config/testimonials.ts` contains fictional copy explicitly labelled as sample feedback. Replace it only with genuine feedback that the business is authorized to publish; configure a date or rating only when it has been verified. `src/config/trust.ts` holds general guidance and should be replaced with accurate, supportable business details. It intentionally contains no awards, certifications, customer counts, or other unverified credentials.
 
 ## Business configuration
 
-`src/config/business.ts` contains the fictional BLUSH studio name, category, messaging, address, hours, and social configuration. Services, packages, and offers are separate typed data modules in `src/config/`. Service pricing supports fixed, starting-from, and consultation-required types, with Indian rupee formatting in the service cards. The configured sample prices and packages are illustrative and should be confirmed or replaced before publication.
+`src/config/business.ts` contains the fictional BLUSH studio name, category, messaging, address, hours, social configuration, English hero tagline, and section headings. Services, packages, and offers are separate typed data modules in `src/config/`. Service pricing supports fixed, starting-from, and consultation-required types, with Indian rupee formatting in the service cards. The configured sample prices and packages are illustrative and should be confirmed or replaced before publication.
 
 Offers are optional. If `src/config/offers.ts` exports an empty array, the offers section and its navigation link are omitted. Offer text, applicability, validity, and terms should be reviewed before being used for a real business.
 

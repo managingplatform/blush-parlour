@@ -30,7 +30,6 @@
 
   --font-display: var(--type-display);
   --font-sans: var(--type-body);
-
   --text-display-xl: clamp(3rem, 7vw, 5.5rem);
   --text-display-xl--line-height: 1.04;
   --text-display-lg: clamp(2.5rem, 5.2vw, 4rem);
@@ -49,8 +48,8 @@
   --leading-label: 1.35;
 
   --spacing-section-sm: 4rem;
-  --spacing-section-md: 5.5rem;
-  --spacing-section-lg: clamp(5rem, 9vw, 8rem);
+  --spacing-section-md: clamp(4rem, 6vw, 5.5rem);
+  --spacing-section-lg: clamp(5rem, 7vw, 7rem);
   --container-content: 72rem;
   --container-wide: 80rem;
 
@@ -79,7 +78,9 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  background: var(--surface-page, #fbf7f4);
+  background-color: var(--surface-page, #fbf7f4);
+  background-image: var(--gradient-page, linear-gradient(145deg, #fffaf7, #f5e9e5));
+  transition: background-color 280ms ease;
   color: var(--content-primary, #352927);
   font-family: var(--type-body, "Segoe UI", Arial, sans-serif);
   font-weight: var(--weight-body, 400);
@@ -120,6 +121,32 @@ h6 {
   text-wrap: balance;
 }
 
+.hero-script {
+  font-family: "Petit Formal Script", cursive;
+  font-size: clamp(3.25rem, 7.3vw, 5.75rem);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.theme-gradient-section {
+  background-image: var(--gradient-section);
+}
+
+.hero-image-frame {
+  overflow: hidden;
+  padding: 0.3rem;
+  border-radius: 48% 48% 1.25rem 1.25rem / 22% 22% 1.25rem 1.25rem;
+  background-image: var(--gradient-frame);
+  box-shadow: var(--shadow-soft);
+}
+
+.button-primary {
+  background-image: var(--gradient-action);
+  background-position: 0 50%;
+  background-size: 180% 100%;
+  transition: background-position 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 p {
   margin: 0;
 }
@@ -132,6 +159,20 @@ a {
 :focus-visible {
   outline: 3px solid var(--focus-ring, #80585c);
   outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button-primary:not(:disabled):hover {
+    background-position: 100% 50%;
+  }
+
+  .gallery-image-hover {
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gallery-image-hover:hover {
+    transform: scale(1.025);
+  }
 }
 
 footer :focus-visible {
@@ -154,6 +195,14 @@ footer :focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .gallery-image-hover:hover {
+    transform: none !important;
+  }
+
+  .button-primary {
     transition-duration: 0.01ms !important;
   }
 }
