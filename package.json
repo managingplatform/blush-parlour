@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@fontsource/kalam": "^5.3.1",
+    "@fontsource/modak": "^5.3.1",
+    "@fontsource/rozha-one": "^5.3.1",
+    "@fontsource/tiro-devanagari-marathi": "^5.3.1",
+    "@fontsource/yatra-one": "^5.3.1",
+    "motion": "^15.0.3"
+  }
+}

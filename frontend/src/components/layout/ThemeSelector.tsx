@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import { useTheme } from '../../theme/ThemeProvider'
 import { themes, type ThemeId } from '../../theme/themes'
 
@@ -26,6 +27,7 @@ function PaletteIcon() {
 
 function ThemeSelector({ open, onOpenChange }: ThemeSelectorProps) {
   const { theme, setTheme } = useTheme()
+  const prefersReducedMotion = useReducedMotion()
   const rootRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const panelId = useId()
@@ -67,7 +69,7 @@ function ThemeSelector({ open, onOpenChange }: ThemeSelectorProps) {
       <button
         aria-controls={panelId}
         aria-expanded={open}
-        className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-control border px-2.5 text-sm font-medium text-ink transition-colors duration-quick hover:bg-surface-alt active:bg-muted sm:gap-2 sm:px-3 ${open ? 'border-ink-accent bg-surface-alt' : 'border-border-soft bg-surface'}`}
+        className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-control border px-2.5 text-sm font-medium text-ink transition-[background-color,border-color,transform] duration-quick hover:bg-surface-alt active:scale-[0.98] active:bg-muted motion-reduce:transform-none sm:gap-2 sm:px-3 ${open ? 'border-ink-accent bg-surface-alt' : 'border-border-soft bg-surface'}`}
         onClick={() => onOpenChange(!open)}
         ref={triggerRef}
         type="button"
@@ -80,14 +82,17 @@ function ThemeSelector({ open, onOpenChange }: ThemeSelectorProps) {
         </svg>
       </button>
 
-      <section
+      <motion.section
         aria-labelledby={headingId}
+        animate={open ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -12, scale: 0.96 }}
         className="absolute left-4 right-4 top-full z-50 mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-card border border-border-soft bg-surface p-4 text-ink shadow-soft sm:left-auto sm:right-6 sm:w-[22rem] lg:right-0"
         hidden={!open}
         id={panelId}
+        initial={false}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
       >
-        <h2 className="text-heading-md text-ink" id={headingId}>Choose your aesthetic</h2>
-        <p className="mt-1 text-sm leading-copy text-ink-muted">Explore the visual identity that suits your beauty studio.</p>
+        <h2 className="text-heading-md text-ink" id={headingId}>Choose your gradient mood</h2>
+        <p className="mt-1 text-sm leading-copy text-ink-muted">Compare warm, natural, and evening palettes for your beauty studio.</p>
         <div className="mt-4 grid gap-2.5">
           {themeIds.map((id) => {
             const definition = themes[id]
@@ -98,18 +103,18 @@ function ThemeSelector({ open, onOpenChange }: ThemeSelectorProps) {
                 aria-describedby={`${panelId}-${id}-description ${panelId}-${id}-fonts`}
                 aria-label={`${definition.name} theme`}
                 aria-pressed={selected}
-                className={`w-full rounded-control border p-3 text-left transition-colors duration-quick hover:bg-surface-alt active:bg-muted ${selected ? 'border-ink-accent bg-surface-alt' : 'border-border-soft bg-canvas'}`}
+                className={`w-full rounded-control border p-3 text-left transition-[background-color,border-color,transform] duration-quick hover:-translate-y-0.5 hover:bg-surface-alt active:translate-y-0 active:bg-muted motion-reduce:transform-none ${selected ? 'border-ink-accent bg-surface-alt' : 'border-border-soft bg-canvas'}`}
                 key={id}
                 onClick={() => setTheme(id)}
                 type="button"
               >
                 <span className="flex items-center justify-between gap-2">
                   <span className="font-semibold text-ink">{definition.name}</span>
-                  <span aria-hidden="true" className="flex items-center gap-1">
-                    {[tokens['--surface-page'], tokens['--accent-secondary'], tokens['--action-primary']].map((color, index) => (
-                      <span className="h-4 w-4 rounded-pill border border-ink/20" key={index} style={{ backgroundColor: color }} />
-                    ))}
-                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="h-5 w-20 shrink-0 rounded-pill border border-ink/20 shadow-sm"
+                    style={{ backgroundImage: tokens['--gradient-swatch'] }}
+                  />
                 </span>
                 <span className="mt-0.5 block text-xs leading-copy text-ink-muted" id={`${panelId}-${id}-description`}>{definition.description}</span>
                 <span className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
@@ -129,7 +134,7 @@ function ThemeSelector({ open, onOpenChange }: ThemeSelectorProps) {
             )
           })}
         </div>
-      </section>
+      </motion.section>
     </div>
   )
 }

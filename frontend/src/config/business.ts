@@ -5,6 +5,16 @@ export interface BusinessConfiguration {
   brandText: string
   category: string
   tagline: string
+  sectionHeadings: {
+    about: string
+    services: string
+    bridal: string
+    bridalAccent: string
+    gallery: string
+    reviews: string
+    appointment: string
+    contact: string
+  }
   shortDescription: string
   description: string
   contact: {
@@ -27,8 +37,18 @@ export const businessConfig: BusinessConfiguration = {
   name: 'BLUSH Beauty Studio',
   brandText: 'BLUSH',
   category: 'Beauty and self-care studio',
-  tagline: 'Your Beauty, Our Art.',
-  shortDescription: 'A fictional studio concept for thoughtful beauty and self-care.',
+  tagline: 'Beauty, Made Personal',
+  sectionHeadings: {
+    about: 'A Little More About BLUSH',
+    services: 'Beauty, Thoughtfully Done',
+    bridal: 'Your Bridal Beauty Edit',
+    bridalAccent: 'Bridal Favourites',
+    gallery: 'The BLUSH Edit',
+    reviews: 'A Few Kind Words',
+    appointment: 'Your Visit, Your Way',
+    contact: 'Let’s Make Time for You',
+  },
+  shortDescription: 'Your Beauty, Our Art. A fictional studio concept for thoughtful beauty and self-care.',
   description:
     'BLUSH is a fictional beauty studio concept created to demonstrate a warm, personal online experience. This sample content is a starting point for a real business website and should be replaced with verified client details before launch.',
   contact: {

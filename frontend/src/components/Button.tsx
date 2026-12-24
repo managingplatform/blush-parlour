@@ -27,13 +27,13 @@ const variantClasses: Record<ButtonVariant, string> = {
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'min-h-10 px-3.5 py-2 text-sm',
+  sm: 'min-h-11 px-3.5 py-2 text-sm',
   md: 'min-h-11 px-5 py-2.5 text-sm sm:text-base',
   lg: 'min-h-12 px-6 py-3 text-base',
 }
 
 function getButtonClasses(variant: ButtonVariant, size: ButtonSize, className: string) {
-  return `inline-flex items-center justify-center gap-2 rounded-control font-medium leading-label transition-colors duration-quick ease-brand ${variantClasses[variant]} ${sizeClasses[size]} ${className}`
+  return `inline-flex items-center justify-center gap-2 rounded-control font-medium leading-label transition-[color,background-color,border-color,transform,opacity,background-position] duration-quick ease-brand active:scale-[0.98] motion-reduce:transform-none button-${variant} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`
 }
 
 function Button({

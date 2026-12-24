@@ -1,7 +1,9 @@
-import { useMemo, useState } from 'react'
-import { serviceCategories, services, type ServiceFilter, type SalonService } from '../../config/services'
-import { ButtonLink } from '../Button'
+import { useState } from 'react'
+import { businessConfig } from '../../config/business'
+import { services, type SalonService, type ServiceCategory } from '../../config/services'
+import Button, { ButtonLink } from '../Button'
 import Container from '../Container'
+import Reveal from '../Reveal'
 import SectionHeading from '../SectionHeading'
 import ServiceCard from './ServiceCard'
 
@@ -10,65 +12,74 @@ interface ServicesSectionProps {
 }
 
 function ServicesSection({ items = services }: ServicesSectionProps) {
-  const [activeCategory, setActiveCategory] = useState<ServiceFilter>('All')
-  const filteredServices = useMemo(
-    () => activeCategory === 'All' ? items : items.filter((service) => service.category === activeCategory),
-    [activeCategory, items],
-  )
+  const featuredServices = items.filter((service) => service.featured && service.available).slice(0, 3)
+  const [activeCategory, setActiveCategory] = useState<ServiceCategory | 'All'>('All')
+  const categories: Array<ServiceCategory | 'All'> = ['All', ...new Set(featuredServices.map((service) => service.category))]
+  const visibleServices = activeCategory === 'All'
+    ? featuredServices
+    : featuredServices.filter((service) => service.category === activeCategory)
 
   return (
-    <section aria-labelledby="services-title" className="scroll-mt-24 py-section-md lg:py-section-lg" id="services">
+    <section aria-labelledby="services-title" className="theme-gradient-section-alt scroll-mt-24 py-section-md lg:py-section-lg" id="services">
       <Container>
         <SectionHeading
           description="Explore illustrative services and sample pricing. A real salon can replace this content through the shared configuration."
-          eyebrow="The service edit"
+          eyebrow="Our Services"
           headingId="services-title"
-          title="Care, styled around you"
+          title={businessConfig.sectionHeadings.services}
         />
 
-        <div aria-label="Filter services by category" className="mt-8 flex flex-wrap gap-2" role="group">
-          {serviceCategories.map((category) => {
-            const selected = activeCategory === category
-            return (
-              <button
-                aria-pressed={selected}
-                className={`min-h-11 rounded-pill px-4 text-sm font-medium transition-colors duration-quick focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus ${selected ? 'bg-action text-action-text' : 'bg-surface text-ink ring-1 ring-inset ring-border-soft hover:bg-surface-alt'}`}
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                type="button"
-              >
-                {category}
-              </button>
-            )
-          })}
-        </div>
-
-        <p aria-live="polite" className="sr-only">
-          {filteredServices.length} services shown for {activeCategory}.
-        </p>
-        <div className="mt-7" id="service-list">
-          {filteredServices.length > 0 ? (
+        {categories.length > 1 ? (
+          <Reveal className="mt-8" delay={90}>
+            <div aria-label="Filter services by category" className="flex flex-wrap gap-2" role="group">
+              {categories.map((category) => (
+                <Button
+                  aria-pressed={activeCategory === category}
+                  key={category}
+                  onClick={() => setActiveCategory(category)}
+                  size="sm"
+                  variant={activeCategory === category ? 'secondary' : 'outline'}
+                >
+                  {category}
+                </Button>
+              ))}
+            </div>
+          </Reveal>
+        ) : null}
+        <p aria-live="polite" className="sr-only">{visibleServices.length} services shown for {activeCategory}.</p>
+        <div className="mt-8" id="service-list">
+          {visibleServices.length > 0 ? (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-              {filteredServices.map((service) => <ServiceCard key={service.id} service={service} />)}
+              {visibleServices.map((service, index) => (
+                <Reveal cardMotion delay={index * 70} key={service.id}>
+                  <ServiceCard service={service} />
+                </Reveal>
+              ))}
             </div>
           ) : (
-            <p className="rounded-card bg-surface px-6 py-10 text-center text-ink-muted ring-1 ring-inset ring-border-soft">
-              No services are currently listed in this category.
-            </p>
+            <Reveal>
+              <p className="rounded-card bg-surface px-6 py-10 text-center text-ink-muted ring-1 ring-inset ring-border-soft">
+                No featured services are listed in this category yet.
+              </p>
+            </Reveal>
           )}
         </div>
 
-        <div className="mt-9 flex flex-col items-start justify-between gap-4 rounded-card bg-surface-alt p-5 sm:flex-row sm:items-center sm:p-6">
-          <div>
-            <h3 className="font-display text-heading-md text-ink">Looking for something specific?</h3>
-            <p className="mt-2 text-sm leading-copy text-ink-muted">Ask the studio about a service or a suitable package.</p>
+        <Reveal delay={120}>
+          <div className="gradient-card mt-9 flex flex-col items-start justify-between gap-4 rounded-card bg-surface-alt p-5 ring-1 ring-inset ring-border-soft/70 sm:flex-row sm:items-center sm:p-6">
+            <div>
+              <h3 className="font-display text-heading-md text-ink">Looking for something specific?</h3>
+              <p className="mt-2 text-sm leading-copy text-ink-muted">Ask the studio about other services or a suitable package.</p>
+            </div>
+            <ButtonLink className="w-full sm:w-auto" href="#appointment-enquiry" variant="outline">Enquire about services</ButtonLink>
           </div>
-          <ButtonLink className="w-full sm:w-auto" href="#appointment-enquiry" variant="outline">Enquire about services</ButtonLink>
-        </div>
+        </Reveal>
 
-        <p className="mt-5 text-xs leading-copy text-ink-muted">
-          All prices, durations, and descriptions are illustrative demo content and should be confirmed by a real business before publication.
-        </p>
+        <Reveal delay={170}>
+          <p className="mt-5 text-xs leading-copy text-ink-muted">
+            All prices, durations, and descriptions are illustrative demo content and should be confirmed by a real business before publication.
+          </p>
+        </Reveal>
       </Container>
     </section>
   )
