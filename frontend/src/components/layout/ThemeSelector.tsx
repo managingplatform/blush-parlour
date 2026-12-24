@@ -84,12 +84,12 @@ function ThemeSelector({ open, onOpenChange }: ThemeSelectorProps) {
 
       <motion.section
         aria-labelledby={headingId}
-        animate={open ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -5, scale: 0.99 }}
+        animate={open ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -12, scale: 0.96 }}
         className="absolute left-4 right-4 top-full z-50 mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-card border border-border-soft bg-surface p-4 text-ink shadow-soft sm:left-auto sm:right-6 sm:w-[22rem] lg:right-0"
         hidden={!open}
         id={panelId}
         initial={false}
-        transition={{ duration: prefersReducedMotion ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
       >
         <h2 className="text-heading-md text-ink" id={headingId}>Choose your gradient mood</h2>
         <p className="mt-1 text-sm leading-copy text-ink-muted">Compare warm, natural, and evening palettes for your beauty studio.</p>

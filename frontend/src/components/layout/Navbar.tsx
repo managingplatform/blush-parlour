@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import { businessConfig } from '../../config/business'
 import { offers } from '../../config/offers'
 import Button, { ButtonLink } from '../Button'
@@ -23,7 +24,7 @@ function NavigationItems({ onNavigate }: { onNavigate: () => void }) {
           {item.available ? (
             <a
               aria-current={item.label === 'Home' ? 'page' : undefined}
-              className="flex min-h-11 items-center whitespace-nowrap rounded-control px-3 text-sm font-medium text-ink transition-colors duration-quick hover:bg-surface-alt hover:text-ink-accent lg:min-h-0 lg:px-0 lg:hover:bg-transparent"
+              className="nav-link flex min-h-11 items-center whitespace-nowrap rounded-control px-3 text-sm font-medium text-ink transition-[color,background-color,transform,box-shadow] duration-quick hover:bg-surface-alt hover:text-ink-accent lg:min-h-0 lg:px-1.5"
               href={item.href}
               onClick={onNavigate}
             >
@@ -50,6 +51,10 @@ function NavigationItems({ onNavigate }: { onNavigate: () => void }) {
 }
 
 function Navbar() {
+  const motionPreference = useReducedMotion()
+  const prefersReducedMotion = motionPreference ?? (
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
   const [menuOpen, setMenuOpen] = useState(false)
   const [themePanelOpen, setThemePanelOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -73,7 +78,12 @@ function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border-soft/70 bg-canvas/95 shadow-soft backdrop-blur-xl supports-[backdrop-filter:blur(1px)]:bg-canvas/80">
+    <motion.header
+      animate={{ opacity: 1, y: 0 }}
+      className="site-header sticky top-0 z-50 border-b border-border-soft/70 shadow-soft"
+      initial={prefersReducedMotion ? false : { opacity: 0, y: -18 }}
+      transition={{ duration: prefersReducedMotion ? 0 : 0.62, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div className="mx-auto flex w-full max-w-wide items-center justify-between gap-2 px-4 py-4 sm:gap-4 sm:px-6 lg:px-8">
         <a
           aria-label={`${businessConfig.name}, home`}
@@ -134,7 +144,7 @@ function Navbar() {
 
         </nav>
       </div>
-    </header>
+    </motion.header>
   )
 }
 

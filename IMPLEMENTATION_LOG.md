@@ -202,6 +202,72 @@ Implementation date 2026-12-24.
 - `git diff --check` passed. Git reported only existing LF-to-CRLF normalization warnings for other modified files.
 - Final hero image selection and crop verification remain pending the licensed, unwatermarked original.
 
+## Step 08 — Gradient and motion refinement
+
+Implementation date 2026-12-24.
+
+### Implementation
+
+- Expanded all three themes with page, header, hero, alternating section, card, action, display-text, frame, footer, and swatch gradients. Added gradient treatments to the full page rhythm and high-visibility cards while keeping form controls readable.
+- Strengthened hero headline and image entrance, added a clipped arch reveal, card/section scroll reveals, gradient title accents, a slow ambient hero glow, and more visible hover/press feedback.
+- Fixed `Reveal` so content remains hidden until it enters the viewport; it previously always animated toward visible immediately after mount. Keyboard focus still reveals content immediately, and reduced-motion visitors still see all content without entrance movement.
+- The browser environment currently requests reduced motion, which intentionally suppresses entrance, hover, and ambient movement. The normal-motion experience still requires browser preview with that preference disabled.
+
+### Verification
+
+- Gradient contrast coverage was added for section/card text, CTA text, and the gradient hero display headline. All 4 theme tests passed after tuning the rose and sage display colors.
+- `npm.cmd run typecheck`, `npm.cmd run lint`, all 4 theme tests, `npm.cmd run build`, and `git diff --check` passed.
+- In browser no-preference emulation, offscreen reveal elements stayed at opacity 0 until scrolled into view, then transitioned to opacity 1. The ambient hero glow and all three theme gradient families were confirmed active.
+- At a 320px CSS viewport, all three themes retained matching document/client widths with no horizontal page overflow. The native browser session requests reduced motion, so the preview used no-preference emulation to verify the motion choreography.
+- Final hero photo selection and crop verification remain pending the licensed, unwatermarked original.
+
+## Step 09 — Glass navbar and full-page reveals
+
+Implementation date 2026-12-24.
+
+### Implementation
+
+- Applied a theme-aware translucent gradient and 22px backdrop blur/saturation to the sticky navbar, with an opaque gradient fallback for browsers without `backdrop-filter`.
+- Added a short navbar entrance on landing/refresh and a gradient underline/lift hover and focus effect to every navigation link.
+- Confirmed section headings, content cards, filters, service/portfolio details, appointment form, gallery dialog, and every footer group now reveal as they enter view. The hero and header animate on initial page load/refresh.
+- Preserved keyboard-focus reveal and immediate readable content for reduced-motion visitors.
+
+### Verification
+
+- `npm.cmd run typecheck`, `npm.cmd run lint`, all 4 theme/contrast tests, `npm.cmd run build`, and `git diff --check` passed.
+- Desktop browser test confirmed the glass blur, transparent theme gradient, nav underline/lift, and hero glow. All eight section headings and four footer reveal groups transitioned to visible when scrolled into view.
+- Mobile test at a 320px CSS viewport confirmed no horizontal overflow and working navigation menu. Reduced-motion mode showed all reveal content immediately and kept the glass header.
+
+## Step 10 — Navbar-only glass and typography spacing
+
+Implementation date 2026-12-24.
+
+### Implementation
+
+- Kept backdrop blur and translucent glass strictly on the sticky navbar (and its mobile menu). Removed the ambient hero haze and removed blur filters from hero/reveal entrances so the hero remains a clear gradient surface and text stays crisp.
+- Increased Petit Formal Script line-height to 1.28 to give its large ascenders and descenders more breathing room on wrapped lines.
+
+### Verification
+
+- Browser measurements at 320, 390, 768, 1024, and 1440 CSS pixels confirmed no page overflow, no hero sibling overlap, and no overlap between script headline line boxes.
+- Computed styles confirmed navbar backdrop blur is active while hero backdrop/filter effects are `none`.
+- Final typecheck, lint, tests, production build, and `git diff --check` are pending.
+
+## Step 11 — Pop-up navigation hover treatment
+
+Implementation date 2026-12-24.
+
+### Implementation
+
+- Removed the animated underline from navbar links so it no longer competes with or overlaps link text.
+- Replaced it with a rounded surface tint, subtle lift, and soft shadow on hover and keyboard focus. Added modest horizontal spacing to desktop links so the pop-up surface reads clearly without changing the mobile touch target.
+- Preserved reduced-motion handling and the existing frosted-glass navbar.
+
+### Verification
+
+- `npm.cmd run typecheck`, `npm.cmd run lint`, all 4 tests, `npm.cmd run build`, and `git diff --check` passed.
+- Browser verification at a 320px CSS viewport showed no horizontal overflow. Keyboard navigation applied the pop-up focus treatment; the underline pseudo-element is absent, and reduced-motion mode removed the movement.
+
 ## Step 05 — English-only display copy
 
 Implementation and verification date 2026-12-24.

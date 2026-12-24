@@ -21,8 +21,8 @@ Apply that language to BLUSH using its existing sections and Motion setup. Prefe
 
 - `frontend/src/pages/HomePage.tsx` already composes the navbar, hero, introduction, services, bridal packages, offers, gallery, testimonials, trust highlights, enquiry form, and footer. Preserve this useful content and its order unless a later visual review shows a concrete reason to adjust it.
 - `frontend/src/components/sections/HeroSection.tsx` already has staggered hero content and a Motion-driven image entrance. The hero heading currently uses Petit Formal Script.
-- `frontend/src/components/Reveal.tsx` already provides one-time section/card reveals, modest hover and press motion, focus reveal, and reduced-motion handling.
-- `frontend/src/theme/themes.ts` defines Rose Atelier, Sage Serenity, and Noir Elegance with semantic solid-color tokens. `frontend/src/components/layout/ThemeSelector.tsx` currently previews those themes with solid color dots.
+- `frontend/src/components/Reveal.tsx` provides one-time section/card reveals, modest hover and press motion, focus reveal, and reduced-motion handling. Confirm that the reveal target stays hidden until its observer reports it in view.
+- `frontend/src/theme/themes.ts` defines Rose Atelier, Sage Serenity, and Noir Elegance with semantic solid-color tokens and theme-specific gradients. `frontend/src/components/layout/ThemeSelector.tsx` previews those themes with gradient swatches.
 - `frontend/src/components/StudioImage.tsx` centralizes responsive images and fallback behavior. `frontend/src/config/images.ts` centralizes image URLs, dimensions, and alt text.
 
 Retain the existing theme IDs, storage behavior, contact flows, section content, image fallback, keyboard interactions, and demo disclosures. Extend the existing components rather than introducing a second design system or another animation dependency.
@@ -52,7 +52,8 @@ When the licensed original is provided, confirm its intrinsic width and height, 
 
 - Keep the sticky navigation and current links.
 - Use a compact header: target about 68–76px tall on desktop and 60–68px on mobile, including its interactive controls.
-- Add a translucent theme-aware surface/gradient tint only if text and focus indicators remain clear over the page.
+- Use a theme-aware glass surface: translucent gradient fill, strong backdrop blur/saturation, and a quiet border/shadow. Provide a solid fallback where backdrop filters are unsupported; preserve text and focus contrast.
+- Animate the header into place on landing/refresh. Give every navigation link a rounded tinted surface, a slight lift, and a soft shadow on hover/focus; do not use an underline that can collide with the label. Keep the enquiry action visually distinct.
 - Keep the gradient-theme control adjacent to the existing mobile menu control. The theme panel must remain keyboard-operable and usable on short screens.
 
 ### Hero
@@ -82,7 +83,7 @@ When the licensed original is provided, confirm its intrinsic width and height, 
   - **Rose Atelier:** warm ivory → blush → muted rose, with subtle champagne-gold detail.
   - **Sage Serenity:** warm cream → soft sage → muted olive, with a restrained brushed-gold detail.
   - **Noir Elegance:** charcoal → espresso → antique gold, with light text and deliberate contrast.
-- Gradients should be static, layered, and low-saturation by default. Avoid animated color cycling and full-page high-contrast gradients. On theme change, use a short crossfade between gradient layers rather than trying to animate every gradient stop.
+- Use rich but readable layered gradients across the page, section transitions, cards, CTAs, and footer. Keep text/form surfaces accessible and avoid animated color cycling or frosted/blurred treatments outside the navbar.
 
 ## 7. Motion Choreography
 
@@ -90,7 +91,7 @@ Use the existing `motion/react` and `Reveal` patterns. Keep motion short, purpos
 
 ### First landing
 
-1. Eyebrow/brand label fades into place.
+1. The glass navigation enters from above while the hero eyebrow/brand label fades into place.
 2. Petit Formal Script headline reveals with opacity and a small upward movement; an optional short blur-to-sharp treatment may be tested only if it remains crisp and performs well.
 3. Supporting copy and CTAs follow in a short stagger (about 80–140ms between groups).
 4. The landscape hero photo fades in with a restrained scale settle (about 1.03–1.05 to 1.0) and a soft mask/clip reveal if it does not cause cropping or layout issues.
@@ -98,15 +99,15 @@ Use the existing `motion/react` and `Reveal` patterns. Keep motion short, purpos
 
 ### Scroll reveals
 
-- Keep one-time opacity + small vertical reveals for key sections/cards, with child stagger capped around 200–240ms.
+- Keep one-time opacity + vertical/scale reveals for all meaningful section content, cards, and footer groups, with child stagger capped around 200–240ms. The target must remain hidden before entering the viewport, then settle crisply.
 - Use the reveal to introduce an entire group or card row; do not animate every sentence independently.
 - Do not hide meaningful content when IntersectionObserver is unavailable, when the visitor navigates by keyboard, or when reduced motion is enabled.
 - Avoid scroll-jacking, large parallax offsets, bouncing elements, and repeating attention-seeking loops.
 
 ### Click, hover, and theme feedback
 
-- Buttons: brief color/gradient shift, subtle shadow or highlight, and a small press response (about 0.98 scale) with a 120–180ms transition.
-- Navigation and filters: clear selected/hover states with a short underline, tint, or border transition. Do not rely on color alone for selected state.
+- Buttons: visible color/gradient shift, subtle shadow or highlight, and a small press response (about 0.98 scale) with a 120–180ms transition.
+- Navigation and filters: clear selected/hover states with a lift, tint, or border transition. Navigation uses a rounded pop-up hover/focus treatment rather than an underline. Do not rely on color alone for selected state.
 - Theme cards: show the complete gradient swatch, selected check/outline, and a concise crossfade when the theme changes.
 - Image cards: retain a very small lift or image scale on hover-capable pointers only; no hover-only meaning on touch screens.
 - All interactive controls retain visible focus, generous touch targets, and reduced-motion-safe behavior.
@@ -124,7 +125,7 @@ Use the existing `motion/react` and `Reveal` patterns. Keep motion short, purpos
 2. **Design the gradient tokens.** Extend the typed theme registry and add carefully limited static gradient layers for all three themes. Check text, control, and focus contrast before using them in layouts.
 3. **Update the theme selector.** Replace solid dots with gradient swatches and verify selected state, keyboard behavior, mobile layout, and stored-theme restoration remain intact.
 4. **Recompose the hero.** Use the confirmed salon photo, landscape aspect ratio, asymmetric luxury frame, clean copy stack, and measured responsive sizing while preserving the enquiry CTA.
-5. **Tune motion and click feedback.** Refine the hero entrance, section reveal cadence, button presses, theme crossfade, and card feedback using the existing Motion setup.
+5. **Tune motion and click feedback.** Refine the hero entrance, section reveal cadence, button presses, and card feedback using the existing Motion setup.
 6. **Polish spacing and backgrounds.** Apply gradients selectively to hero/section transitions, remove dead space, preserve the current content, and inspect all sections in the full page.
 7. **Verify and document.** Run typecheck, lint, tests, and build; inspect theme and responsive states, reduced motion, focus/keyboard flow, image crop, and console output. Update the implementation log and `PLAN.md` only after the work is actually complete.
 
@@ -133,7 +134,8 @@ Use the existing `motion/react` and `Reveal` patterns. Keep motion short, purpos
 - The real user-provided landscape salon photo appears in the hero with its subject framed correctly on mobile and desktop.
 - The hero retains Petit Formal Script, clear hierarchy, working enquiry/discovery actions, and no horizontal overflow at 320px, 360px, 390px, tablet, laptop, and wide desktop widths.
 - Each theme selection displays a gradient preview and applies its corresponding page/section/CTA/frame gradients while preserving readable solid surfaces and clear text contrast.
-- The landing entrance, reveal timing, hover, click, and theme-change feedback feel polished without delaying interaction or causing layout shift.
+- The navbar glass surface is legible over the hero; navbar links animate on hover/focus.
+- The landing/refresh entrance and all section reveals, hover, click, and theme feedback feel polished without delaying interaction or causing layout shift.
 - Reduced-motion visitors receive an immediate, readable page without reveal content being hidden.
 - Navigation, theme selection, filters, gallery, appointment form, WhatsApp enquiry handoff, and other existing behaviors continue to work.
 - TypeScript, lint, tests, production build, and browser console checks pass. No unrequested dependency, backend, or persistent customer data is introduced.

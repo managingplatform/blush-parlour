@@ -8,7 +8,7 @@ function TestimonialsSection() {
   if (testimonials.length === 0) return null
 
   return (
-    <section aria-labelledby="testimonials-heading" className="scroll-mt-24 bg-canvas py-section-sm sm:py-section-md lg:py-section-lg" id="testimonials">
+    <section aria-labelledby="testimonials-heading" className="theme-gradient-section-alt scroll-mt-24 bg-canvas py-section-sm sm:py-section-md lg:py-section-lg" id="testimonials">
       <Container>
         <div className="flex flex-col gap-8 sm:gap-10">
           <SectionHeading
@@ -22,7 +22,7 @@ function TestimonialsSection() {
             {testimonials.map((testimonial, index) => (
               <li key={testimonial.id}>
                 <Reveal cardMotion className="h-full" delay={index * 60}>
-                <article className="flex h-full flex-col rounded-card border border-border-soft bg-surface p-5 sm:p-7 lg:p-8">
+                <article className="gradient-card flex h-full flex-col rounded-card border border-border-soft bg-surface p-5 sm:p-7 lg:p-8">
                 <blockquote className="flex-1 text-base leading-copy text-ink">“{testimonial.quote}”</blockquote>
                 <div className="mt-5 border-t border-border-soft pt-4 sm:mt-6 sm:pt-5">
                   <p className="font-semibold text-ink">{testimonial.name}</p>

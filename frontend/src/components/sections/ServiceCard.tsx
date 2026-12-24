@@ -30,7 +30,7 @@ function ServiceCard({ service }: { service: SalonService }) {
   return (
     <article
       aria-labelledby={headingId}
-      className="flex h-full flex-col overflow-hidden rounded-card bg-surface ring-1 ring-inset ring-border-soft/70"
+      className="gradient-card flex h-full flex-col overflow-hidden rounded-card bg-surface ring-1 ring-inset ring-border-soft/70"
     >
       {service.image ? (
         <StudioImage

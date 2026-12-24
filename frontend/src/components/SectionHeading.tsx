@@ -36,6 +36,7 @@ function SectionHeading({
           </p>
         ) : null}
         <Heading className="mt-3 font-display text-heading-lg text-ink" id={headingId} lang={titleLang}>{title}</Heading>
+        <span aria-hidden="true" className="section-title-accent" />
       </div>
       {description ? <p className="max-w-prose text-base leading-copy text-ink-muted">{description}</p> : null}
     </Reveal>

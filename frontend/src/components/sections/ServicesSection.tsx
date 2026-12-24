@@ -20,7 +20,7 @@ function ServicesSection({ items = services }: ServicesSectionProps) {
     : featuredServices.filter((service) => service.category === activeCategory)
 
   return (
-    <section aria-labelledby="services-title" className="scroll-mt-24 py-section-md lg:py-section-lg" id="services">
+    <section aria-labelledby="services-title" className="theme-gradient-section-alt scroll-mt-24 py-section-md lg:py-section-lg" id="services">
       <Container>
         <SectionHeading
           description="Explore illustrative services and sample pricing. A real salon can replace this content through the shared configuration."
@@ -30,19 +30,21 @@ function ServicesSection({ items = services }: ServicesSectionProps) {
         />
 
         {categories.length > 1 ? (
-          <div aria-label="Filter services by category" className="mt-8 flex flex-wrap gap-2" role="group">
-            {categories.map((category) => (
-              <Button
-                aria-pressed={activeCategory === category}
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                size="sm"
-                variant={activeCategory === category ? 'secondary' : 'outline'}
-              >
-                {category}
-              </Button>
-            ))}
-          </div>
+          <Reveal className="mt-8" delay={90}>
+            <div aria-label="Filter services by category" className="flex flex-wrap gap-2" role="group">
+              {categories.map((category) => (
+                <Button
+                  aria-pressed={activeCategory === category}
+                  key={category}
+                  onClick={() => setActiveCategory(category)}
+                  size="sm"
+                  variant={activeCategory === category ? 'secondary' : 'outline'}
+                >
+                  {category}
+                </Button>
+              ))}
+            </div>
+          </Reveal>
         ) : null}
         <p aria-live="polite" className="sr-only">{visibleServices.length} services shown for {activeCategory}.</p>
         <div className="mt-8" id="service-list">
@@ -55,23 +57,29 @@ function ServicesSection({ items = services }: ServicesSectionProps) {
               ))}
             </div>
           ) : (
-            <p className="rounded-card bg-surface px-6 py-10 text-center text-ink-muted ring-1 ring-inset ring-border-soft">
-              No featured services are listed in this category yet.
-            </p>
+            <Reveal>
+              <p className="rounded-card bg-surface px-6 py-10 text-center text-ink-muted ring-1 ring-inset ring-border-soft">
+                No featured services are listed in this category yet.
+              </p>
+            </Reveal>
           )}
         </div>
 
-        <div className="mt-9 flex flex-col items-start justify-between gap-4 rounded-card bg-surface-alt p-5 sm:flex-row sm:items-center sm:p-6">
-          <div>
-            <h3 className="font-display text-heading-md text-ink">Looking for something specific?</h3>
-            <p className="mt-2 text-sm leading-copy text-ink-muted">Ask the studio about other services or a suitable package.</p>
+        <Reveal delay={120}>
+          <div className="gradient-card mt-9 flex flex-col items-start justify-between gap-4 rounded-card bg-surface-alt p-5 ring-1 ring-inset ring-border-soft/70 sm:flex-row sm:items-center sm:p-6">
+            <div>
+              <h3 className="font-display text-heading-md text-ink">Looking for something specific?</h3>
+              <p className="mt-2 text-sm leading-copy text-ink-muted">Ask the studio about other services or a suitable package.</p>
+            </div>
+            <ButtonLink className="w-full sm:w-auto" href="#appointment-enquiry" variant="outline">Enquire about services</ButtonLink>
           </div>
-          <ButtonLink className="w-full sm:w-auto" href="#appointment-enquiry" variant="outline">Enquire about services</ButtonLink>
-        </div>
+        </Reveal>
 
-        <p className="mt-5 text-xs leading-copy text-ink-muted">
-          All prices, durations, and descriptions are illustrative demo content and should be confirmed by a real business before publication.
-        </p>
+        <Reveal delay={170}>
+          <p className="mt-5 text-xs leading-copy text-ink-muted">
+            All prices, durations, and descriptions are illustrative demo content and should be confirmed by a real business before publication.
+          </p>
+        </Reveal>
       </Container>
     </section>
   )

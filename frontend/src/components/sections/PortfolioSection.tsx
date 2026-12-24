@@ -49,7 +49,7 @@ function PortfolioSection() {
   }
 
   return (
-    <section aria-labelledby="gallery-heading" className="scroll-mt-24 bg-surface py-section" id="gallery">
+    <section aria-labelledby="gallery-heading" className="theme-gradient-section scroll-mt-24 bg-surface py-section" id="gallery">
       <Container width="wide">
         <div className="flex flex-col gap-8">
           <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-end sm:justify-between">
@@ -62,25 +62,29 @@ function PortfolioSection() {
               title={businessConfig.sectionHeadings.gallery}
             />
             {visibleItems.length > 1 ? (
-              <div aria-label="Gallery scrolling controls" className="flex shrink-0 gap-2" role="group">
-                <Button aria-label="Scroll gallery left" onClick={() => scrollGallery(-1)} size="sm" variant="outline">←</Button>
-                <Button aria-label="Scroll gallery right" onClick={() => scrollGallery(1)} size="sm" variant="outline">→</Button>
-              </div>
+              <Reveal className="shrink-0" delay={100}>
+                <div aria-label="Gallery scrolling controls" className="flex gap-2" role="group">
+                  <Button aria-label="Scroll gallery left" onClick={() => scrollGallery(-1)} size="sm" variant="outline">←</Button>
+                  <Button aria-label="Scroll gallery right" onClick={() => scrollGallery(1)} size="sm" variant="outline">→</Button>
+                </div>
+              </Reveal>
             ) : null}
           </div>
-          <div className="flex flex-wrap justify-center gap-2" aria-label="Filter gallery by category" role="group">
-            {galleryCategories.map((item) => (
-              <Button
-                aria-pressed={category === item}
-                key={item}
-                onClick={() => setCategory(item)}
-                size="sm"
-                variant={category === item ? 'secondary' : 'outline'}
-              >
-                {item}
-              </Button>
-            ))}
-          </div>
+          <Reveal delay={90}>
+            <div className="flex flex-wrap justify-center gap-2" aria-label="Filter gallery by category" role="group">
+              {galleryCategories.map((item) => (
+                <Button
+                  aria-pressed={category === item}
+                  key={item}
+                  onClick={() => setCategory(item)}
+                  size="sm"
+                  variant={category === item ? 'secondary' : 'outline'}
+                >
+                  {item}
+                </Button>
+              ))}
+            </div>
+          </Reveal>
           {visibleItems.length > 0 ? (
             <ul
               aria-label="Scrollable gallery examples"
@@ -106,17 +110,21 @@ function PortfolioSection() {
               ))}
             </ul>
           ) : (
-            <p className="py-12 text-center text-ink-muted">No gallery examples are available in this category.</p>
+            <Reveal>
+              <p className="py-12 text-center text-ink-muted">No gallery examples are available in this category.</p>
+            </Reveal>
           )}
-          <p className="mx-auto max-w-2xl text-center text-sm leading-copy text-ink-muted">
-            Demo imagery is editorial inspiration only. It does not represent work performed by BLUSH or client results.
-          </p>
+          <Reveal className="mx-auto max-w-2xl" delay={120}>
+            <p className="text-center text-sm leading-copy text-ink-muted">
+              Demo imagery is editorial inspiration only. It does not represent work performed by BLUSH or client results.
+            </p>
+          </Reveal>
         </div>
       </Container>
 
       <dialog
         aria-labelledby="gallery-dialog-title"
-        className="m-auto max-h-[92vh] w-[min(92vw,52rem)] rounded-card border border-border-soft bg-canvas p-0 text-ink shadow-soft backdrop:bg-overlay/70"
+        className="gallery-dialog m-auto max-h-[92vh] w-[min(92vw,52rem)] rounded-card border border-border-soft bg-canvas p-0 text-ink shadow-soft backdrop:bg-overlay/70"
         onCancel={(event) => {
           event.preventDefault()
           closeDialog()

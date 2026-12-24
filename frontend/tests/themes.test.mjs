@@ -34,13 +34,66 @@ test('the registry defines the three themes with matching token roles', () => {
   for (const [id, definition] of Object.entries(themes)) {
     assert.equal(isThemeId(id), true)
     assert.deepEqual(Object.keys(definition.tokens).sort(), roles)
-    for (const gradient of ['--gradient-page', '--gradient-section', '--gradient-action', '--gradient-frame', '--gradient-swatch']) {
+    for (const gradient of [
+      '--gradient-page',
+      '--gradient-header',
+      '--gradient-hero',
+      '--gradient-section',
+      '--gradient-section-alt',
+      '--gradient-card',
+      '--gradient-action',
+      '--gradient-action-secondary',
+      '--gradient-display',
+      '--gradient-frame',
+      '--gradient-footer',
+      '--gradient-swatch',
+    ]) {
       assert.match(definition.tokens[gradient], /^linear-gradient\(/, `${id} ${gradient} should be a CSS gradient`)
     }
   }
   assert.equal(isThemeId('unknown'), false)
   assert.equal(isThemeId(null), false)
   assert.equal(resolveTheme('unknown'), DEFAULT_THEME)
+})
+
+function gradientColors(value) {
+  const colors = value.match(/#[0-9a-f]{6}/gi) ?? []
+  assert.ok(colors.length >= 2, `Expected at least two color stops in ${value}`)
+  return colors
+}
+
+test('gradient text and action colors retain readable contrast at every color stop', () => {
+  for (const [id, { tokens }] of Object.entries(themeModule.themes)) {
+    const textColors = ['--content-primary', '--content-secondary', '--content-accent']
+    const surfaceGradients = ['--gradient-page', '--gradient-section', '--gradient-section-alt', '--gradient-card']
+    for (const foreground of textColors) {
+      for (const gradient of surfaceGradients) {
+        for (const background of gradientColors(tokens[gradient])) {
+          const ratio = contrast(tokens[foreground], background)
+          assert.ok(ratio >= 4.5, `${id} ${foreground} on ${gradient} stop ${background} has contrast ${ratio.toFixed(2)}`)
+        }
+      }
+    }
+
+    for (const [foreground, gradient] of [
+      ['--action-primary-text', '--gradient-action'],
+      ['--action-secondary-text', '--gradient-action-secondary'],
+      ['--content-primary', '--gradient-header'],
+      ['--content-inverse', '--gradient-footer'],
+    ]) {
+      for (const background of gradientColors(tokens[gradient])) {
+        const ratio = contrast(tokens[foreground], background)
+        assert.ok(ratio >= 4.5, `${id} ${foreground} on ${gradient} stop ${background} has contrast ${ratio.toFixed(2)}`)
+      }
+    }
+
+    for (const foreground of gradientColors(tokens['--gradient-display'])) {
+      for (const background of gradientColors(tokens['--gradient-hero'])) {
+        const ratio = contrast(foreground, background)
+        assert.ok(ratio >= 3, `${id} display color ${foreground} on hero stop ${background} has contrast ${ratio.toFixed(2)}`)
+      }
+    }
+  }
 })
 
 test('themes persist, with safe fallbacks for invalid or unavailable storage', () => {

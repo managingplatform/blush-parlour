@@ -102,7 +102,7 @@ function AppointmentEnquirySection() {
           </div>
 
           <Reveal delay={100}>
-          <form className="rounded-card border border-border-soft bg-canvas p-5 sm:p-7 lg:p-8" noValidate onSubmit={handleSubmit}>
+          <form className="gradient-card rounded-card border border-border-soft bg-canvas p-5 sm:p-7 lg:p-8" noValidate onSubmit={handleSubmit}>
             <p className="mb-5 text-sm text-ink-muted"><span aria-hidden="true">*</span> Required fields</p>
             {Object.keys(errors).length > 0 ? (
               <p className="mb-5 rounded-control border border-ink-accent bg-surface-alt p-3 text-sm text-ink" role="alert">

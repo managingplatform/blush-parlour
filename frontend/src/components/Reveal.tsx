@@ -16,8 +16,12 @@ function Reveal({ children, cardMotion = false, className = '', delay = 0, onFoc
   )
   const observerSupported = typeof IntersectionObserver !== 'undefined'
   const revealed = prefersReducedMotion || !observerSupported || isInView || focused
-  const duration = prefersReducedMotion ? 0 : 0.6
+  const duration = prefersReducedMotion ? 0 : 0.76
   const transitionEase = [0.22, 1, 0.36, 1] as const
+  const hiddenState = cardMotion
+    ? { opacity: 0, y: 34, scale: 0.97 }
+    : { opacity: 0, y: 26 }
+  const visibleState = { opacity: 1, y: 0, scale: 1 }
 
   const revealStyle = {
     ...style,
@@ -25,9 +29,10 @@ function Reveal({ children, cardMotion = false, className = '', delay = 0, onFoc
 
   return (
     <motion.div
-      animate={{ opacity: 1, y: 0 }}
+      animate={revealed ? visibleState : hiddenState}
       className={className}
-      initial={revealed ? false : { opacity: 0, y: 16 }}
+      data-revealed={revealed}
+      initial={prefersReducedMotion ? false : hiddenState}
       onFocusCapture={(event: FocusEvent<HTMLDivElement>) => {
         setFocused(true)
         onFocusCapture?.(event)
@@ -35,8 +40,8 @@ function Reveal({ children, cardMotion = false, className = '', delay = 0, onFoc
       ref={elementRef}
       style={revealStyle}
       transition={{ duration, delay: Math.max(0, Math.min(delay, 240)) / 1000, ease: transitionEase }}
-      whileHover={cardMotion && !prefersReducedMotion ? { y: -3, scale: 1.005 } : undefined}
-      whileTap={cardMotion && !prefersReducedMotion ? { scale: 0.99 } : undefined}
+      whileHover={cardMotion && !prefersReducedMotion ? { y: -6, scale: 1.015 } : undefined}
+      whileTap={cardMotion && !prefersReducedMotion ? { scale: 0.985 } : undefined}
       {...props}
     >
       {children}

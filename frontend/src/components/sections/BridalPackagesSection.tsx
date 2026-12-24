@@ -13,7 +13,7 @@ interface BridalPackagesSectionProps {
 
 function BridalPackagesSection({ items = bridalPackages }: BridalPackagesSectionProps) {
   return (
-    <section aria-labelledby="bridal-packages-title" className="scroll-mt-24 bg-surface py-section-md lg:py-section-lg" id="bridal-packages">
+    <section aria-labelledby="bridal-packages-title" className="theme-gradient-section scroll-mt-24 bg-surface py-section-md lg:py-section-lg" id="bridal-packages">
       <Container>
         <SectionHeading
           description="Three fictional package examples show how inclusions and pricing can be presented clearly."
@@ -27,7 +27,7 @@ function BridalPackagesSection({ items = bridalPackages }: BridalPackagesSection
             <Reveal cardMotion delay={index * 70} key={bridalPackage.id}>
               <article
                 aria-labelledby={`package-${bridalPackage.id}`}
-                className={`flex h-full flex-col overflow-hidden rounded-card bg-canvas ${bridalPackage.featured ? 'ring-2 ring-accent-secondary/70' : 'ring-1 ring-inset ring-border-soft/70'}`}
+                className={`gradient-card flex h-full flex-col overflow-hidden rounded-card bg-canvas ${bridalPackage.featured ? 'ring-2 ring-accent-secondary/70' : 'ring-1 ring-inset ring-border-soft/70'}`}
               >
                 {bridalPackage.image ? (
                   <StudioImage
@@ -66,9 +66,11 @@ function BridalPackagesSection({ items = bridalPackages }: BridalPackagesSection
           ))}
         </div>
 
-        <p className="mt-5 text-xs leading-copy text-ink-muted">
-          Package details and prices are illustrative demo content, not a quotation or service guarantee.
-        </p>
+        <Reveal delay={180}>
+          <p className="mt-5 text-xs leading-copy text-ink-muted">
+            Package details and prices are illustrative demo content, not a quotation or service guarantee.
+          </p>
+        </Reveal>
       </Container>
     </section>
   )
